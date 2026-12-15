@@ -1,54 +1,711 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#201711"><meta name="apple-mobile-web-app-capable" content="yes"><title>Cabinet — часовая коллекция</title><link rel="manifest" href="manifest.webmanifest"><style>
-:root{color-scheme:dark;--gold:#c8aa77;--cream:#eee1cc;--muted:#a99b89;--line:#5a4632;--panel:#231c17;--green:#99b79a;--red:#d69481}*{box-sizing:border-box}body{margin:0;color:var(--cream);font:15px/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0,#4c3220 0,transparent 52%),repeating-linear-gradient(90deg,#1b1410 0,#211711 3px,#281b13 5px,#1c1410 9px,#221710 19px);min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #e8ca91;outline-offset:2px}button{border:1px solid var(--line);border-radius:7px;background:linear-gradient(#35291e,#241b14);padding:10px 14px}button:hover{border-color:var(--gold)}.primary{background:linear-gradient(135deg,#d2b37f,#a27b45);color:#21170f;border-color:#e0c18c;font-weight:650}.subtle{background:transparent}.danger{color:var(--red)}.icon{padding:7px 12px}.wrap{max-width:1000px;margin:auto;padding:20px 16px 110px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 20px}header .brand{font-family:Georgia,serif;font-size:25px;letter-spacing:4px;color:#e3c28c;line-height:1.15}header small{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--muted)}.monogram{width:44px;height:44px;border:1px solid #ad8c57;display:grid;place-items:center;transform:rotate(45deg);margin:7px 14px 7px 7px;background:#201812;box-shadow:0 0 0 3px #201812,0 0 0 4px #655037}.monogram span{transform:rotate(-45deg);font-family:Georgia;font-size:23px;color:var(--gold)}.brandline{display:flex;align-items:center}.hero{position:relative;padding:26px 20px 20px;text-align:center;border:1px solid #8a6c45;outline:1px solid #4f3927;outline-offset:-6px;background:radial-gradient(ellipse at top,#463322,#231a14 65%);box-shadow:0 8px 25px #0007,inset 0 0 25px #0007;border-radius:4px}.eyebrow{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:normal;margin:0}h1{font-size:29px}h2{font-size:23px}h3{font-size:19px}.money{font-family:Georgia,serif;font-size:clamp(34px,8vw,52px);line-height:1.2;margin:8px 0;color:#f5e5c7;font-variant-numeric:tabular-nums}.muted{color:var(--muted);font-size:13px}.gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:18px;text-align:left}.stat{background:#160f0b77;border:1px solid #5b4530;padding:12px;border-radius:4px;overflow-wrap:anywhere}.stat strong{display:block;font-size:17px;font-weight:500;color:#e6c997}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 0 12px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}.panel{background:linear-gradient(145deg,#2c231c,#1c1713);border:1px solid var(--line);border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 4px 14px #0004}.toolbar{display:flex;gap:8px;margin-bottom:12px}.toolbar input{flex:1;min-width:0}.toolbar select{max-width:45%}input,textarea,select{width:100%;border:1px solid #5b4938;border-radius:6px;padding:10px 11px;background:#171410;color:var(--cream);min-width:0}textarea{resize:vertical;min-height:88px}label{display:block;color:#d2bda0;font-size:12px;letter-spacing:.2px;margin:0 0 5px}.field{margin-bottom:13px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.wide{grid-column:1/-1}.shelf{padding:13px;background:repeating-linear-gradient(90deg,#352115 0,#42291a 6px,#372215 14px,#3e281b 25px);border:1px solid #80613d;box-shadow:inset 0 0 10px #000c,0 8px 17px #0006;border-radius:5px;display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.watch{padding:0;text-align:left;overflow:hidden;border:1px solid #8b6a43;border-radius:5px;background:#201b17;min-width:0;box-shadow:0 3px 7px #0009}.watch .photo{aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;position:relative;background:radial-gradient(ellipse,#443e32,#211d18 65%,#161310);border-bottom:1px solid #6f5336}.photo img{width:100%;height:100%;object-fit:cover}.watch .info{padding:11px}.watch .maker{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:var(--gold)}.watch .name{font-family:Georgia;font-size:18px;overflow-wrap:anywhere;line-height:1.2;margin:4px 0 7px}.watch .price{font-size:13px;color:#e2c89c}.tag{display:inline-block;font-size:10px;color:#e1cba5;border:1px solid #725b40;padding:2px 6px;border-radius:3px;margin-top:5px}.tag.good{color:var(--green);border-color:#53654a}.tag.warn{color:#ebc087;border-color:#846039}.tag.bad{color:var(--red);border-color:#8a5043}.empty{text-align:center;padding:35px 14px;color:var(--muted);border:1px dashed #70563b;background:#211911aa;border-radius:5px;grid-column:1/-1}.empty svg{margin:0 auto 10px;display:block}.nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:0;background:#1a1410f7;border-top:1px solid #80633f;box-shadow:0 -4px 18px #0006;padding:6px 6px calc(7px + env(safe-area-inset-bottom))}.nav button{flex:1;max-width:170px;background:transparent;border:0;border-radius:0;color:#9e8d77;font-size:10px;padding:7px 2px;display:grid;justify-items:center;gap:4px;position:relative}.nav button.active{color:#e5c38b}.nav button.active:before{content:'';position:absolute;top:-7px;width:40%;height:2px;background:#d2b37f}.nav svg{width:23px;height:23px}.detailphoto{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.detailphoto .photo{aspect-ratio:1/1;background:#171310;border:1px solid #80633f;border-radius:5px;overflow:hidden;display:grid;place-items:center}.detailphoto figure{margin:0}.detailphoto figcaption{font-size:12px;color:var(--muted);margin:5px 0}.kv{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #463728;padding:9px 0}.kv:last-child{border:0}.kv span:first-child{color:var(--muted)}.kv span:last-child{text-align:right;white-space:pre-wrap;overflow-wrap:anywhere}.log{padding:10px 0;border-bottom:1px solid #493b2c}.log:last-child{border:0}.log small{color:var(--muted)}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0}.calendar .weekday{text-align:center;font-size:11px;color:var(--muted)}.day{min-width:0;aspect-ratio:1;padding:2px;position:relative;background:#211a15;border-color:#463829;font-size:14px;display:grid;place-items:center}.day.selected{border:2px solid var(--gold);color:#fff}.day.today{color:#e5bd7f}.day.logged:after{content:'';position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:#c9ad76}.day:disabled{opacity:.35;cursor:default}.dialog{width:min(94vw,610px);max-height:92dvh;background:#211b16;color:var(--cream);border:1px solid #96774f;border-radius:9px;padding:0;box-shadow:0 10px 60px #000c;overflow:auto}.dialog::backdrop{background:#090604bd;backdrop-filter:blur(3px)}.dialog-head{position:sticky;top:0;z-index:2;background:#2c231a;padding:15px 17px;border-bottom:1px solid #5a4430;display:flex;align-items:center;justify-content:space-between}.dialog-body{padding:17px}.dialog-foot{position:sticky;bottom:0;background:#2c231a;padding:12px 17px;display:flex;gap:8px;justify-content:flex-end;border-top:1px solid #5a4430}.upload{border:1px dashed #80633f;background:#171410;border-radius:7px;padding:10px;text-align:center;min-height:110px}.upload img{width:100%;max-height:145px;object-fit:contain;display:block;margin-bottom:7px}.upload input{padding:4px;font-size:11px}.notice{font-size:13px;color:var(--muted);padding:12px;border-left:2px solid var(--gold);background:#201810}.toast{position:fixed;z-index:100;bottom:90px;left:50%;transform:translateX(-50%);background:#e2c89c;color:#23190f;padding:11px 18px;border-radius:5px;box-shadow:0 4px 20px #0009;max-width:90%;text-align:center}.chart{display:flex;align-items:end;gap:8px;height:110px;padding-top:12px}.bar{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;justify-content:end;height:100%;font-size:10px;color:var(--muted)}.bar i{display:block;background:linear-gradient(#c6a56c,#78572f);border-radius:3px 3px 0 0;min-height:2px;margin:3px auto;width:70%}.archive{opacity:.72}#storageWarning{margin-bottom:10px}.hidden{display:none!important}@media(min-width:660px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.shelf{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.detailphoto{max-width:640px}.wrap{padding-top:30px}}@media(max-width:350px){.fields{grid-template-columns:1fr}.shelf{grid-template-columns:1fr 1fr;gap:7px;padding:8px}.watch .info{padding:8px}.brandline .monogram{display:none}}
-@media(max-width:659px){.hero{padding:21px 14px 15px}.stat{padding:9px}.stat strong{font-size:15px}.stats{gap:7px;margin-top:12px}.money{margin:5px 0}.sectionhead{margin-top:20px}.toolbar{margin-bottom:8px}.wrap{padding-top:12px}.hero .muted{font-size:12px}}
-</style></head><body><div class="wrap"><header><div class="brandline"><div class="monogram"><span>C</span></div><div><div class="brand">CABINET</div><small>Коллекция времени</small></div></div><button id="settingsBtn" class="subtle icon" aria-label="Резервные копии">⚙</button></header><div id="storageWarning" class="notice hidden"></div><main id="main" aria-live="polite"></main></div><nav class="nav" id="nav"></nav><dialog class="dialog" id="dlg"></dialog><div id="toast" class="toast hidden" role="status"></div>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c120d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<title>CABINET — коллекция времени</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#150f0d;
+  --wood1:#2b1a12;
+  --wood2:#4a2b1d;
+  --wood3:#6c432a;
+  --leather:#203124;
+  --leather2:#16271b;
+  --border:#a88353;
+  --gold:#dec18c;
+  --gold2:#a97c3f;
+  --text:#f2e3c6;
+  --muted:#b6a892;
+  --red:#8f251e;
+  --red2:#c1443b;
+  --green:#32553b;
+  --shadow:0 16px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:
+radial-gradient(circle at top center, rgba(140,88,52,.22), transparent 35%),
+linear-gradient(180deg, #201612 0%, #120d0a 100%);
+color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+a{color:inherit}
+.hidden{display:none !important}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px 110px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.brandline{display:flex;align-items:center;gap:14px}
+.monogram{width:52px;height:52px;display:grid;place-items:center;border:1px solid rgba(222,193,140,.8);transform:rotate(45deg);background:linear-gradient(145deg,#1a1411,#261a14);box-shadow:0 0 0 3px #1c130f,0 0 0 4px rgba(168,131,83,.45)}
+.monogram span{transform:rotate(-45deg);font:32px Georgia,serif;color:var(--gold)}
+.brand{font:42px/1 Georgia,serif;letter-spacing:4px;color:var(--gold)}
+.subtitle{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.header-scene{background:
+linear-gradient(0deg, rgba(0,0,0,.35), rgba(0,0,0,.35)),
+radial-gradient(circle at 82% 26%, rgba(217,163,73,.17), transparent 16%),
+radial-gradient(circle at 72% 22%, rgba(98,142,94,.35), transparent 7%),
+linear-gradient(90deg, rgba(0,0,0,.12) 0, rgba(0,0,0,.12) 12%, transparent 12%, transparent 88%, rgba(0,0,0,.12) 88%, rgba(0,0,0,.12) 100%),
+repeating-linear-gradient(90deg,#2f2119 0,#3e2a20 4px,#342219 8px,#271a13 14px);
+border:1px solid rgba(168,131,83,.5); border-radius:22px;padding:18px 18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.header-scene:before{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg, transparent, rgba(0,0,0,.3));pointer-events:none}
+.iconbtn, .btn{
+  border:1px solid rgba(168,131,83,.55);border-radius:14px;
+  background:linear-gradient(180deg,#d8bf8f,#b2864c);
+  color:#24170f;padding:10px 14px;font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 14px rgba(0,0,0,.28)
+}
+.iconbtn.subtle,.btn.subtle{background:linear-gradient(180deg,#3c2b20,#261912);color:var(--gold);font-weight:600}
+.btn.flat{background:transparent;color:var(--gold);border-color:rgba(168,131,83,.4);box-shadow:none}
+button:disabled{opacity:.6;cursor:default}
+.notice{padding:12px 14px;border-left:3px solid var(--gold);background:rgba(255,255,255,.04);border-radius:10px;color:var(--muted)}
+.summary{margin-top:16px;background:linear-gradient(180deg, rgba(32,49,36,.96), rgba(22,39,27,.98));border:1px solid rgba(168,131,83,.65);box-shadow:inset 0 0 0 2px rgba(223,194,140,.09), var(--shadow);border-radius:18px;padding:18px;position:relative}
+.summary h2,.page-title,.section-title,.dialog h2,.card-title,.detail-title,.panel-title{font-family:Georgia,serif;font-weight:400}
+.smallcaps{text-transform:uppercase;letter-spacing:5px;font-size:12px;color:var(--gold)}
+.money{font-family:Georgia,serif;font-size:clamp(36px,8vw,62px);line-height:1.05;margin:4px 0 6px}
+.muted{color:var(--muted)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.stat{border-left:1px solid rgba(222,193,140,.22);padding-left:14px;min-width:0}
+.stat:first-child{border-left:0;padding-left:0}
+.stat-label{color:var(--muted);font-size:13px;margin-bottom:6px}
+.stat-value{font-family:Georgia,serif;font-size:18px;line-height:1.2;color:var(--text);word-break:break-word}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 18px;background:linear-gradient(180deg,#3b271b,#2b1c13);padding:6px;border-radius:16px;border:1px solid rgba(168,131,83,.45)}
+.tab{border-radius:12px;background:transparent;border:1px solid transparent;color:#d6c3a5;padding:12px 8px;text-align:center;font-family:Georgia,serif;font-size:18px}
+.tab.active{background:linear-gradient(180deg,#e0c895,#be9154);color:#26180f;border-color:#f1dbaf}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+.field-grow{flex:1;min-width:180px}
+.input, input, select, textarea{
+  width:100%;background:linear-gradient(180deg,#17110e,#0f0b09);color:var(--text);
+  border:1px solid rgba(168,131,83,.38);border-radius:12px;padding:12px 13px;
+  box-shadow:inset 0 1px 4px rgba(0,0,0,.35)
+}
+textarea{min-height:96px;resize:vertical}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%, var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 22px) calc(50% - 2px),calc(100% - 16px) calc(50% - 2px);background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:34px}
+.searchbox{display:flex;gap:8px;flex:1;min-width:240px}
+.cards{display:grid;gap:14px}
+.card{display:grid;grid-template-columns:minmax(190px,240px) 1fr auto;gap:14px;align-items:stretch;background:linear-gradient(180deg, rgba(32,49,36,.96), rgba(22,39,27,.98));border:1px solid rgba(168,131,83,.62);border-radius:20px;padding:14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card.cover-move{grid-template-columns:minmax(190px,240px) 1fr auto}
+.card-media{position:relative;min-height:200px;border-radius:16px;overflow:hidden;border:1px solid rgba(168,131,83,.5);background:#120e0c}
+.card-media img{width:100%;height:100%;object-fit:cover}
+.placeholder{display:grid;place-items:center;height:100%;min-height:160px;color:var(--muted);padding:18px;text-align:center;background:radial-gradient(circle at center, rgba(222,193,140,.12), transparent 55%), linear-gradient(180deg,#1d1714,#110d0b)}
+.ribbon{position:absolute;top:12px;left:0;background:linear-gradient(180deg,var(--red2),var(--red));color:#fbe9dd;padding:8px 12px 8px 14px;border-radius:0 10px 10px 0;font-size:14px;font-weight:700;box-shadow:0 8px 18px rgba(0,0,0,.25);z-index:2}
+.ribbon.gray{background:linear-gradient(180deg,#7a6a57,#554539);color:#f2e3c6}
+.ribbon.gold{background:linear-gradient(180deg,#b99a5d,#7e6335);color:#fff9ea}
+.count-badge{position:absolute;right:10px;bottom:10px;background:rgba(18,11,8,.82);border:1px solid rgba(222,193,140,.45);color:var(--gold);border-radius:999px;padding:5px 9px;font-size:13px}
+.pin-badge{position:absolute;right:10px;top:10px;background:rgba(18,11,8,.72);border:1px solid rgba(222,193,140,.45);color:var(--gold);border-radius:999px;padding:7px 8px;font-size:13px}
+.card-body{min-width:0}
+.card-maker{font-family:Georgia,serif;font-size:42px;line-height:1.03;margin-top:2px}
+.card-model{font-family:Georgia,serif;font-size:28px;line-height:1.1;color:#f0dcc0;margin-bottom:12px}
+.card-lines{display:grid;gap:8px;margin-top:12px}
+.line{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(222,193,140,.14);padding-bottom:7px;color:#e8d8bf}
+.line:last-child{border-bottom:0}
+.thumbcol{display:grid;gap:10px;min-width:112px;width:112px}
+.thumb{position:relative;border:1px solid rgba(168,131,83,.45);border-radius:14px;overflow:hidden;background:#130f0d;aspect-ratio:1/1}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.empty{display:grid;place-items:center;color:var(--muted);padding:10px;text-align:center}
+.card-action{align-self:center}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(222,193,140,.32);background:rgba(0,0,0,.14);color:var(--gold);font-size:13px}
+.empty-box{padding:24px;border-radius:16px;border:1px dashed rgba(168,131,83,.45);text-align:center;color:var(--muted);background:rgba(255,255,255,.03)}
+.detail-shell{display:grid;gap:14px}
+.detail-header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.detail-title{font-size:56px;line-height:1.03;margin:0}
+.detail-sub{font:32px/1.1 Georgia,serif;color:#e8d5b7;margin-top:3px}
+.detail-hero{display:grid;grid-template-columns:320px 1fr;gap:16px;background:linear-gradient(180deg, rgba(32,49,36,.96), rgba(22,39,27,.98));border:1px solid rgba(168,131,83,.65);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.detail-cover{border-radius:16px;overflow:hidden;border:1px solid rgba(168,131,83,.5);min-height:240px;background:#120e0c}
+.detail-cover img{width:100%;height:100%;object-fit:cover}
+.panel{background:linear-gradient(180deg,#2a1b13,#21150f);border:1px solid rgba(168,131,83,.45);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.panel.green{background:linear-gradient(180deg, rgba(32,49,36,.96), rgba(22,39,27,.98))}
+.panel-title{font-size:34px;margin:0 0 12px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.gallery-item{background:#120e0c;border:1px solid rgba(168,131,83,.45);border-radius:14px;overflow:hidden;position:relative}
+.gallery-item img{width:100%;height:118px;object-fit:cover}
+.gallery-meta{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;font-size:12px}
+.gallery-item.active{box-shadow:0 0 0 2px var(--gold)}
+.gallery-item button{padding:6px 8px;border-radius:9px;font-size:12px}
+.columns{display:grid;grid-template-columns:1.2fr .9fr;gap:14px}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(222,193,140,.14)}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:var(--muted)}
+.kv span:last-child{text-align:right;white-space:pre-wrap;word-break:break-word}
+.statusgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.statuspill{padding:14px;border-radius:14px;border:1px solid rgba(168,131,83,.45);background:linear-gradient(180deg, rgba(32,49,36,.96), rgba(22,39,27,.98));text-align:center}
+.statuspill.active{box-shadow:0 0 0 2px var(--gold)}
+.service-list{display:grid;gap:10px}
+.service-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(168,131,83,.22)}
+.alert{padding:16px;border-radius:18px;background:linear-gradient(180deg, rgba(193,68,59,.25), rgba(143,37,30,.45));border:1px solid rgba(193,68,59,.8);box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.weekday,.day{padding:10px;text-align:center;border-radius:12px}
+.weekday{color:var(--muted);font-size:12px}
+.day{background:rgba(255,255,255,.04);border:1px solid rgba(168,131,83,.2);min-height:54px;display:grid;place-items:center;position:relative}
+.day.today{color:var(--gold)}
+.day.selected{box-shadow:0 0 0 2px var(--gold)}
+.day.logged:after{content:"";position:absolute;bottom:8px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.chart{display:flex;align-items:end;gap:8px;height:160px}
+.bar{flex:1;min-width:0;text-align:center;color:var(--muted);font-size:12px}
+.bar i{display:block;width:70%;margin:0 auto 6px;background:linear-gradient(180deg,#e4c891,#8e6532);border-radius:10px 10px 0 0;min-height:2px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 8px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg, rgba(42,28,20,.95), rgba(22,14,10,.98));border-top:1px solid rgba(168,131,83,.45);box-shadow:0 -8px 30px rgba(0,0,0,.35);z-index:9}
+.nav button{background:transparent;border:1px solid transparent;border-radius:14px;padding:10px 4px;color:#d0b893;font-size:12px;display:grid;justify-items:center;gap:4px}
+.nav button.active{background:rgba(255,255,255,.05);border-color:rgba(168,131,83,.3);color:var(--gold)}
+.dialog{width:min(96vw,860px);max-height:92dvh;padding:0;border:1px solid rgba(168,131,83,.55);border-radius:18px;background:linear-gradient(180deg,#291a13,#1a120e);color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.dialog::backdrop{background:rgba(5,4,3,.75);backdrop-filter:blur(4px)}
+.dialog-head{padding:16px 18px;border-bottom:1px solid rgba(168,131,83,.35);display:flex;justify-content:space-between;gap:10px;position:sticky;top:0;background:linear-gradient(180deg,#342116,#261912);z-index:2}
+.dialog-body{padding:16px 18px}
+.dialog-foot{padding:14px 18px;border-top:1px solid rgba(168,131,83,.35);display:flex;justify-content:flex-end;gap:10px;position:sticky;bottom:0;background:linear-gradient(180deg,#24170f,#1b120d)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field label{display:block;color:#dbc39c;font-size:13px;margin-bottom:6px}
+.field.wide{grid-column:1/-1}
+.uploadzone{padding:12px;border:1px dashed rgba(168,131,83,.45);border-radius:14px;background:rgba(255,255,255,.03)}
+.edit-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:10px}
+.edit-thumb{border:1px solid rgba(168,131,83,.35);border-radius:14px;overflow:hidden;background:#120e0c;position:relative}
+.edit-thumb.active{box-shadow:0 0 0 2px var(--gold)}
+.edit-thumb img{width:100%;height:100px;object-fit:cover}
+.edit-thumb .controls{display:grid;gap:6px;padding:8px}
+.inline-actions{display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);background:#e7cf9f;color:#26180f;padding:12px 18px;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.45);max-width:min(92vw,540px);text-align:center;z-index:99}
+@media (max-width: 900px){
+  .card{grid-template-columns:1fr}
+  .thumbcol{width:auto;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+  .detail-hero,.columns{grid-template-columns:1fr}
+  .detail-title{font-size:40px}
+}
+@media (max-width: 680px){
+  .brand{font-size:30px}
+  .subtitle{font-size:11px;letter-spacing:3px}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fields,.statusgrid{grid-template-columns:1fr}
+  .summary{padding:15px}
+  .money{font-size:42px}
+  .card-maker{font-size:34px}
+  .card-model{font-size:24px}
+  .detail-title{font-size:32px}
+  .detail-sub{font-size:24px}
+}
+.order-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}.order-tools button{border:1px solid #a88353;border-radius:9px;color:var(--gold);background:#20170f;padding:8px 12px}.order-tools .drag-handle{touch-action:none;cursor:grab;user-select:none;flex:1;min-width:110px}.order-tools button:disabled{opacity:.35}.card.dragging{opacity:.55}.card.drop-target{outline:2px solid #e8ca91;outline-offset:3px}.drag-ghost{position:fixed;pointer-events:none;z-index:1000;background:#203124;border:1px solid #dec18c;border-radius:12px;padding:12px 16px;box-shadow:0 10px 24px #0009;max-width:85vw;color:#f2e3c6}.order-help{color:var(--muted);font-size:13px;margin:0 0 12px}.order-pos{font-size:12px;color:var(--muted)}
+@media(max-width:680px){.searchbox{flex-wrap:wrap;min-width:0}.searchbox input,.searchbox select{flex:1 1 100%;min-width:0}.order-tools .drag-handle{flex:1}.card-media{padding:0}.card-maker{overflow-wrap:anywhere}.card-model{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="header-scene">
+    <div class="topbar">
+      <div class="brandline">
+        <div class="monogram"><span>C</span></div>
+        <div>
+          <div class="brand">CABINET</div>
+          <div class="subtitle">Коллекция времени</div>
+        </div>
+      </div>
+      <button id="settingsBtn" class="iconbtn subtle" aria-label="Настройки">⚙</button>
+    </div>
+    <div id="storageWarning" class="notice hidden"></div>
+    <div id="main"></div>
+  </section>
+</div>
+<nav class="nav" id="nav"></nav>
+<dialog class="dialog" id="dlg"></dialog>
+<div id="toast" class="toast hidden"></div>
 <script>
 'use strict';
-const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), num=v=>typeof v==='number'&&Number.isFinite(v)?v:0, fmt=v=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:2}).format(num(v)), localDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`, today=()=>localDate(new Date()), dateText=v=>v?new Date(v+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'—', uid=()=>globalThis.crypto?.randomUUID?.()??Date.now().toString(36)+Math.random().toString(36).slice(2), title=w=>[w.brand,w.model].filter(Boolean).join(' '), statusNames=['Отличное состояние','Работают, но требуют обслуживания','Сломаны, требуют обслуживания / ремонта'], statuses=['good','warn','bad'];
-const icons={collection:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m4 5h2"/>',wish:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',stats:'<path d="M4 20V10m8 10V4m8 16v-7M2 21h20"/>',archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9m-10 4h6"/>',watch:'<rect x="7" y="7" width="10" height="10" rx="4"/><path d="M9 7l1-5h4l1 5m-6 10 1 5h4l1-5m2-6h2m-7-2v3l2 1"/>'};
-const icon=(n,size=24)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]||icons.watch}</svg>`;
-const initial=()=>({version:1,watches:[],wear:[],accuracy:[],service:[]});let state=initial(), db=null, persistMode='memory', tab='collection', detailId=null, month=new Date(new Date().getFullYear(),new Date().getMonth(),1), selectedDay=today(), search='',sort='new',filter='all',saveQueue=Promise.resolve();
-function openDB(){return new Promise((resolve,reject)=>{if(!window.indexedDB)return reject(Error('IndexedDB недоступна'));let r=indexedDB.open('cabinet-watch-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('data');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('База заблокирована'))})}
-function dbGet(){return new Promise((res,rej)=>{const r=db.transaction('data','readonly').objectStore('data').get('state');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-function dbPut(s){return new Promise((res,rej)=>{const t=db.transaction('data','readwrite');t.objectStore('data').put(s,'state');t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
-function warn(s){const e=$('#storageWarning');e.textContent=s;e.classList.toggle('hidden',!s)}
-async function init(){try{db=await openDB();state=(await dbGet())||initial();persistMode='idb'}catch(e){try{state=JSON.parse(localStorage.getItem('cabinet-watch-v1')||'null')||initial();localStorage.setItem('cabinet-watch-v1',JSON.stringify(state));persistMode='local'}catch(e){warn('Хранилище недоступно. Данные сохраняются только до закрытия страницы — экспортируйте резервную копию.')}}render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});}
-function save(){const snapshot=JSON.parse(JSON.stringify(state));saveQueue=saveQueue.catch(()=>{}).then(async()=>{try{if(persistMode==='idb')await dbPut(snapshot);else if(persistMode==='local')localStorage.setItem('cabinet-watch-v1',JSON.stringify(snapshot));else throw Error('Нет хранилища');warn('')}catch(e){warn('Не удалось сохранить данные на устройстве. Немедленно выгрузите резервную копию.');throw e}});return saveQueue.then(()=>true,()=>false)}
-let toastTimer;function toast(t){let x=$('#toast');x.textContent=t;x.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>x.classList.add('hidden'),2800)}
-const watchBy=id=>state.watches.find(w=>w.id===id), active=()=>state.watches.filter(w=>w.kind==='collection'), wish=()=>state.watches.filter(w=>w.kind==='wish'), archived=()=>state.watches.filter(w=>w.kind==='archive'), logs=(k,id)=>state[k].filter(l=>l.watchId===id).sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id))), pic=(w,key='photo')=>w[key]?`<img src="${esc(w[key])}" alt="${key==='photo'?'Часы':'Механизм'}" loading="lazy">`:icon('watch',64), moneyInput=v=>v===null||v===undefined?'':v;
-function navigate(t){tab=t;detailId=null;search='';filter='all';sort='new';render();window.scrollTo(0,0)}function detail(id){detailId=id;render();window.scrollTo(0,0)}
-function render(){const nav=[['collection','Коллекция'],['calendar','Календарь'],['wish','Вишлист'],['stats','Статистика'],['archive','Архив']];$('#nav').innerHTML=nav.map(([k,n])=>`<button data-nav="${k}" class="${tab===k?'active':''}">${icon(k)}${n}</button>`).join('');$('#main').innerHTML=detailId&&watchBy(detailId)?detailView(watchBy(detailId)):tab==='collection'?collectionView():tab==='wish'?listView('wish'):tab==='archive'?listView('archive'):tab==='calendar'?calendarView():statsView();}
-function summary(){let a=active(), paid=a.reduce((s,w)=>s+num(w.paid),0), valued=a.filter(w=>w.value!==null&&w.value!==undefined), value=valued.reduce((s,w)=>s+num(w.value),0), comparable=valued.filter(w=>w.paid!==null&&w.paid!==undefined), base=comparable.reduce((s,w)=>s+w.paid,0), diff=comparable.reduce((s,w)=>s+w.value-w.paid,0);return {a,paid,valued,value,comparable,base,diff}}
-function perf(s){return s.comparable.length?`<span class="${s.diff>=0?'green':'red'}">${s.diff>0?'+':''}${fmt(s.diff)}${s.base>0?' · '+(s.diff>0?'+':'')+(100*s.diff/s.base).toFixed(1).replace('.',',')+'%':''}</span>`:'<span class="muted">Нет данных</span>'}
-function collectionView(){let s=summary(),a=s.a, newest=[...a].filter(w=>w.purchaseDate).sort((a,b)=>b.purchaseDate.localeCompare(a.purchaseDate))[0],oldest=[...a].filter(w=>w.year).sort((a,b)=>Number(a.year)-Number(b.year))[0];return `<section class="hero"><div class="eyebrow">Мой часовой кабинет</div><div class="money">${s.valued.length?fmt(s.value):'—'}</div><div class="muted">Оценка коллекции · ${a.length} шт.${s.valued.length<a.length?' · оценено '+s.valued.length+' из '+a.length:''}</div><div class="stats"><div class="stat"><div class="muted">Стоимость покупки</div><strong>${fmt(s.paid)}</strong></div><div class="stat"><div class="muted">Изменение стоимости</div><strong>${perf(s)}</strong></div><div class="stat"><div class="muted">Последнее приобретение</div><strong>${newest?esc(title(newest)):'—'}</strong>${newest?`<small>${dateText(newest.purchaseDate)}</small>`:''}</div><div class="stat"><div class="muted">Самые старые часы</div><strong>${oldest?esc(title(oldest)):'—'}</strong>${oldest?`<small>${esc(oldest.year)} г.</small>`:''}</div></div></section><div class="sectionhead"><h2>Коллекция</h2><button class="primary" data-add="collection">＋ Добавить</button></div>${listTools('collection')}<div class="shelf" id="watchList">${cards('collection')}</div>`}
-function listTools(k){return `<div class="toolbar"><input id="search" placeholder="Поиск по марке, модели…" value="${esc(search)}" aria-label="Поиск"><select id="sort" aria-label="Сортировка"><option value="new" ${sort==='new'?'selected':''}>Недавние</option><option value="name" ${sort==='name'?'selected':''}>По названию</option><option value="price" ${sort==='price'?'selected':''}>По цене</option><option value="wear" ${sort==='wear'?'selected':''}>По ношению</option></select></div>${k==='collection'?`<div class="toolbar"><select id="filter" style="max-width:100%" aria-label="Фильтр состояния"><option value="all">Все состояния</option>${statuses.map((x,i)=>`<option value="${x}" ${filter===x?'selected':''}>${statusNames[i]}</option>`).join('')}</select></div>`:''}`}
-function cards(k){let a=state.watches.filter(w=>w.kind===k&&(!search||[title(w),w.ref,w.caliber,w.notes].join(' ').toLowerCase().includes(search.toLowerCase()))&&(k!=='collection'||filter==='all'||w.status===filter));a.sort((x,y)=>sort==='name'?title(x).localeCompare(title(y),'ru'):sort==='price'?num(y.kind==='wish'?y.target:y.value??y.paid)-num(x.kind==='wish'?x.target:x.value??x.paid):sort==='wear'?logs('wear',y.id).length-logs('wear',x.id).length:String(y.created).localeCompare(String(x.created)));return a.length?a.map(w=>`<button class="watch ${k==='archive'?'archive':''}" data-detail="${esc(w.id)}"><div class="photo">${pic(w)}</div><div class="info"><div class="maker">${esc(w.brand||'Без марки')}</div><div class="name">${esc(w.model||w.ref||'Без названия')}</div><div class="price">${k==='wish'?(w.target!=null?fmt(w.target):'Цена не указана'):(w.value!=null?fmt(w.value):w.paid!=null?fmt(w.paid)+' · покупка':'Цена не указана')}</div>${k==='collection'?`<span class="tag ${esc(w.status)}">${['Отличное','На обслуживание','На ремонт'][statuses.indexOf(w.status)]||'Не указано'}</span>`:k==='wish'?`<span class="tag">${esc(w.priority||'Хочу')}</span>`:''}</div></button>`).join(''):`<div class="empty">${icon(k==='wish'?'wish':'watch',48)}${search||filter!=='all'?'Ничего не найдено':k==='archive'?'В архиве пока ничего нет':k==='wish'?'Добавьте часы, о которых мечтаете.':'Ваша коллекция пока пуста.'}</div>`}
-function listView(k){let isWish=k==='wish',a=isWish?wish():archived();return `<div class="sectionhead"><div><div class="eyebrow">${isWish?'Будущие приобретения':'История коллекции'}</div><h1>${isWish?'Вишлист':'Архив'}</h1></div>${isWish?'<button class="primary" data-add="wish">＋ Добавить</button>':''}</div><div class="panel row between"><span>${a.length} шт.</span>${isWish?`<span class="gold">Бюджет: ${fmt(a.reduce((s,w)=>s+num(w.target),0))}</span>`:'<span class="muted">Данные и история сохранены</span>'}</div>${listTools(k)}<div class="shelf" id="watchList">${cards(k)}</div>`}
-function kv(label,value){return value!==''&&value!=null?`<div class="kv"><span>${esc(label)}</span><span>${esc(value)}</span></div>`:''}
-function detailView(w){let isWish=w.kind==='wish',isArchive=w.kind==='archive',wear=logs('wear',w.id),accuracy=logs('accuracy',w.id),service=logs('service',w.id),latest=[w.lastService,...service.map(l=>l.date)].filter(Boolean).sort().at(-1),due=latest&&w.interval?(()=>{let d=new Date(latest+'T12:00:00');d.setFullYear(d.getFullYear()+Number(w.interval));return localDate(d)})():null;return `<div class="row between"><button class="subtle" data-back>‹ Назад</button><div class="row"><button data-edit="${esc(w.id)}">✎</button>${!isWish?`<button data-archive="${esc(w.id)}">${isArchive?'Вернуть':'В архив'}</button>`:''}<button class="danger" data-delete="${esc(w.id)}" aria-label="Удалить">×</button></div></div><div class="sectionhead"><div><div class="eyebrow">${esc(w.brand)}</div><h1>${esc(w.model||w.ref||'Часы')}</h1><div class="muted">${esc(w.ref||'')}</div></div>${!isWish?`<span class="tag ${esc(w.status)}">${esc(statusNames[statuses.indexOf(w.status)]||'')}</span>`:''}</div><div class="detailphoto"><figure><div class="photo" ${w.photo?'data-full="photo"':''}>${pic(w)}</div><figcaption>Фото часов</figcaption></figure><figure><div class="photo" ${w.movementPhoto?'data-full="movementPhoto"':''}>${pic(w,'movementPhoto')}</div><figcaption>Фото механизма</figcaption></figure></div><section class="panel"><h2>Паспорт часов</h2>${kv('Марка',w.brand)}${kv('Модель',w.model)}${kv('Референс',w.ref)}${kv('Серийный номер',w.serial)}${kv('Год выпуска',w.year)}${kv('Корпус',w.caseMaterial)}${kv('Диаметр, мм',w.diameter)}${kv('Толщина, мм',w.thickness)}${kv('Размер между ушками, мм',w.lug)}${kv('Стекло',w.glass)}${kv('Водозащита',w.water)}${kv('Ремешок / браслет',w.strap)}${kv('Циферблат',w.dial)}${isWish?kv('Желаемая цена',w.target!=null?fmt(w.target):null)+kv('Приоритет',w.priority):kv('Дата покупки',w.purchaseDate?dateText(w.purchaseDate):null)+kv('Цена покупки',w.paid!=null?fmt(w.paid):null)+kv('Текущая оценка',w.value!=null?fmt(w.value):null)+kv('Изменение стоимости',w.paid!=null&&w.value!=null?fmt(w.value-w.paid):null)+kv('Комплект',w.completeness)+kv('Место покупки',w.seller)}${kv('Ссылка',w.link)}${w.link&&/^https?:\/\//i.test(w.link)?`<a href="${esc(w.link)}" target="_blank" rel="noopener noreferrer" class="gold">Открыть ссылку ↗</a>`:''}</section><section class="panel"><h2>Механизм</h2>${kv('Производитель',w.movementMaker)}${kv('Калибр',w.caliber)}${kv('Тип',w.movementType)}${kv('Запас хода',w.reserve)}${kv('Частота',w.frequency)}${kv('Камни',w.jewels)}${kv('Паспортная точность',w.specAccuracy)}${kv('Функции',w.complications)}${w.movementNotes?`<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(w.movementNotes)}</p>`:''}</section><section class="panel"><h2>Дополнительное описание</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(w.notes||'Нет заметок')}</p></section>${isWish?`<button class="primary" style="width:100%" data-acquire="${esc(w.id)}">Приобретено — перенести в коллекцию</button>`:`<section class="panel"><div class="row between"><h2>Журнал ношения</h2><button data-log="wear">＋ Дата</button></div><p class="muted">Всего дней: ${new Set(wear.map(l=>l.date)).size} · Последний раз: ${dateText(wear[0]?.date)}</p>${!isArchive?`<button class="primary" style="width:100%" data-wear-today>${wear.some(l=>l.date===today())?'✓ Сегодня носил — отменить':'Отметить: сегодня носил'}</button>`:''}<p><button class="subtle" data-calendar-watch>Календарь ношения</button></p>${logList('wear',wear)}</section><section class="panel"><div class="row between"><h2>Точность хода</h2><button data-log="accuracy">＋ Замер</button></div><p class="muted">${accuracy.length?'Среднее: '+(accuracy.reduce((s,l)=>s+l.rate,0)/accuracy.length).toFixed(2)+' сек/сут':'Пока нет замеров'}</p>${logList('accuracy',accuracy)}</section><section class="panel"><div class="row between"><h2>Обслуживание</h2><button data-log="service">＋ Запись</button></div><div class="notice">${esc(statusNames[statuses.indexOf(w.status)]||'Статус не указан')}<br>Последнее: ${dateText(latest)}${due?`<br>Следующее по заданному интервалу: <span class="${due<today()?'red':'gold'}">${dateText(due)}</span>`:''}</div>${logList('service',service)}</section>`}`}
-function logList(k,a){return a.length?a.map(l=>`<div class="log row between"><div><strong>${dateText(l.date)}</strong>${k==='accuracy'?` · ${l.rate>0?'+':''}${l.rate} сек/сут`:k==='service'?` · ${esc(l.type||'Обслуживание')}${l.cost!=null?' · '+fmt(l.cost):''}`:''}${l.notes?`<div class="muted" style="white-space:pre-wrap">${esc(l.notes)}</div>`:''}</div><div class="row"><button class="icon subtle" data-logedit="${k}:${esc(l.id)}">✎</button><button class="icon subtle danger" data-logdelete="${k}:${esc(l.id)}">×</button></div></div>`).join(''):'<p class="muted">Нет записей.</p>'}
-let calendarFilter=null;
-function calendarView(){let y=month.getFullYear(),m=month.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prefix=localDate(month).slice(0,7),entries=state.wear.filter(l=>l.date.startsWith(prefix)&&(!calendarFilter||l.watchId===calendarFilter)),counts={};entries.forEach(l=>counts[l.watchId]=(counts[l.watchId]||0)+1);let top=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0],chosen=entries.filter(l=>l.date===selectedDay);return `<div class="sectionhead"><div><div class="eyebrow">История ношения</div><h1>Календарь</h1></div></div><div class="panel"><label>Часы</label><select id="calendarFilter"><option value="">Все часы</option>${[...active(),...archived()].map(w=>`<option value="${esc(w.id)}" ${calendarFilter===w.id?'selected':''}>${esc(title(w))}</option>`).join('')}</select><div class="row between" style="margin-top:16px"><button data-month="-1">‹</button><h2 style="text-transform:capitalize">${month.toLocaleDateString('ru-RU',{month:'long',year:'numeric'})}</h2><button data-month="1">›</button></div><div class="stats"><div class="stat"><span class="muted">Дней с отметками</span><strong>${new Set(entries.map(l=>l.date)).size}</strong></div><div class="stat"><span class="muted">Чаще всего</span><strong>${top?esc(title(watchBy(top[0])||{})):'—'}</strong></div></div><div class="calendar">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<div class="weekday">${d}</div>`).join('')}${'<div></div>'.repeat(first)}${Array.from({length:days},(_,i)=>{let d=localDate(new Date(y,m,i+1));return `<button class="day ${d===selectedDay?'selected':''} ${d===today()?'today':''} ${entries.some(l=>l.date===d)?'logged':''}" data-day="${d}" ${d>today()?'disabled':''}>${i+1}</button>`}).join('')}</div></div><div class="panel"><div class="row between"><h2>${dateText(selectedDay)}</h2><button class="primary" data-calendar-add ${selectedDay>today()?'disabled':''}>＋ Часы</button></div>${chosen.length?chosen.map(l=>`<div class="log row between"><button class="subtle" data-detail="${esc(l.watchId)}">${esc(title(watchBy(l.watchId)||{}))}</button><button class="danger subtle icon" data-logdelete="wear:${esc(l.id)}">×</button></div>`).join(''):'<p class="muted">Нет отметок за этот день.</p>'}</div>`}
-function statsView(){let s=summary(),a=s.a,wear=state.wear.filter(l=>a.some(w=>w.id===l.watchId)),rank=a.map(w=>({w,n:wear.filter(l=>l.watchId===w.id).length})).sort((a,b)=>b.n-a.n),max=Math.max(1,...rank.map(r=>r.n)),months=Array.from({length:6},(_,i)=>{let d=new Date();d=new Date(d.getFullYear(),d.getMonth()-5+i,1);return {label:d.toLocaleDateString('ru-RU',{month:'short'}),n:new Set(wear.filter(l=>l.date.startsWith(localDate(d).slice(0,7))).map(l=>l.date)).size}}),peak=Math.max(1,...months.map(m=>m.n));return `<div class="sectionhead"><div><div class="eyebrow">Портфель и привычки</div><h1>Статистика</h1></div></div><div class="hero"><div class="eyebrow">Изменение стоимости</div><div class="money" style="font-size:30px">${perf(s)}</div><div class="muted">Сравниваются только часы с обеими ценами · ${s.comparable.length} из ${a.length}</div><div class="stats"><div class="stat"><div class="muted">Покупки</div><strong>${fmt(s.paid)}</strong></div><div class="stat"><div class="muted">Текущая оценка</div><strong>${s.valued.length?fmt(s.value):'—'}</strong></div><div class="stat"><div class="muted">Обслуживание коллекции</div><strong>${fmt(state.service.filter(l=>a.some(w=>w.id===l.watchId)).reduce((sum,l)=>sum+num(l.cost),0))}</strong></div><div class="stat"><div class="muted">Дней ношения</div><strong>${new Set(wear.map(l=>l.date)).size}</strong></div></div></div><section class="panel"><h2>Ношение за 6 месяцев</h2><div class="chart">${months.map(m=>`<div class="bar"><span>${m.n}</span><i style="height:${Math.max(2,m.n/peak*75)}px"></i>${esc(m.label)}</div>`).join('')}</div></section><section class="panel"><h2>Чаще всего на руке</h2>${rank.length?rank.map(r=>`<div class="log"><div class="row between"><button class="subtle" data-detail="${esc(r.w.id)}">${esc(title(r.w))}</button><span>${r.n} дн.</span></div><div style="height:4px;background:#413326;margin-top:7px"><div style="height:100%;background:#bf9d65;width:${r.n/max*100}%"></div></div></div>`).join(''):'<p class="muted">Нет часов.</p>'}</section><section class="panel"><h2>Состояние коллекции</h2>${statuses.map((x,i)=>kv(statusNames[i],a.filter(w=>w.status===x).length+' шт.')).join('')}</section>`}
-const textFields=[['brand','Марка'],['model','Модель'],['ref','Референс'],['serial','Серийный номер'],['year','Год выпуска','number'],['caseMaterial','Материал корпуса'],['diameter','Диаметр, мм','number'],['thickness','Толщина, мм','number'],['lug','Размер между ушками, мм','number'],['glass','Стекло'],['water','Водозащита'],['strap','Ремешок / браслет'],['dial','Циферблат'],['movementMaker','Производитель механизма'],['caliber','Калибр'],['reserve','Запас хода'],['frequency','Частота (Гц / пк/ч)'],['jewels','Количество камней','number'],['specAccuracy','Паспортная точность'],['complications','Функции'],['movementNotes','Доп. сведения о механизме','textarea'],['notes','Дополнительное описание','textarea'],['purchaseDate','Дата покупки','date'],['paid','Цена покупки, ₽','number'],['value','Текущая оценка, ₽','number'],['lastService','Последнее обслуживание','date'],['interval','Интервал обслуживания, лет','number'],['completeness','Комплект'],['seller','Место покупки'],['target','Желаемая цена, ₽','number'],['link','Ссылка на часы','url']];
-function field(k,w){let [_,label,type='text']=textFields.find(f=>f[0]===k),v=w[k]??'',wide=type==='textarea'||k==='link';return `<div class="field ${wide?'wide':''}"><label for="f-${k}">${label}</label>${type==='textarea'?`<textarea id="f-${k}" name="${k}" maxlength="10000">${esc(v)}</textarea>`:`<input id="f-${k}" name="${k}" type="${type}" value="${esc(v)}" ${type==='number'?`min="${['year','interval'].includes(k)?1:0}" step="${['year','jewels','interval'].includes(k)?'1':'any'}" ${k==='year'?'max="9999"':''}`:''} ${type==='date'?'max="'+today()+'"':''} ${k==='brand'?'required':''} ${type==='text'?'maxlength="500"':''}>`}</div>`}
-function selectField(k,label,values,current){return `<div class="field"><label for="f-${k}">${label}</label><select id="f-${k}" name="${k}">${values.map(([v,t])=>`<option value="${esc(v)}" ${current===v?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`}
-function showDialog(title,body,foot=''){let d=$('#dlg');if(d.open)d.close();d.innerHTML=`<div class="dialog-head"><h2>${esc(title)}</h2><button class="subtle icon" data-close aria-label="Закрыть">×</button></div><div class="dialog-body">${body}</div>${foot?`<div class="dialog-foot">${foot}</div>`:''}`;d.showModal();d.scrollTop=0;}
-let pendingPhotos={},editing=false,editGeneration=0,photoJobs=0;
-function editor(kind,id=null,acquire=false){let original=id?watchBy(id):null,w=original?{...original}:{kind,status:'good',purchaseDate:'',priority:'Хочу'},isWish=kind==='wish';if(acquire){w.kind='collection';w.purchaseDate=today();w.paid=null;w.value=null;w.status='good'}pendingPhotos={photo:w.photo||'',movementPhoto:w.movementPhoto||''};editing=true;editGeneration++;photoJobs=0;const upload=(key,label)=>`<div class="field"><label>${label}</label><div class="upload"><div id="preview-${key}">${pendingPhotos[key]?`<img src="${esc(pendingPhotos[key])}" alt="${label}">`:icon('watch',40)}</div><input type="file" accept="image/*" data-photo="${key}" aria-label="${label}"><button type="button" class="subtle icon" data-clearphoto="${key}">Удалить фото</button></div></div>`;showDialog(acquire?'Новое приобретение':original?'Редактировать часы':isWish?'Желаемые часы':'Добавить часы',`<form id="watchForm"><div class="fields">${upload('photo','Фото часов')}${upload('movementPhoto','Фото механизма')}${['brand','model','ref','serial','year','caseMaterial','diameter','thickness','lug','glass','water','strap','dial'].map(k=>field(k,w)).join('')}</div><h3 style="margin:8px 0 12px">Механизм</h3><div class="fields">${['movementMaker','caliber'].map(k=>field(k,w)).join('')}${selectField('movementType','Тип механизма',[['','Не указан'],...['Механика с ручным заводом','Автоматический','Кварцевый','Солнечный','Spring Drive','Электронный','Другой'].map(x=>[x,x])],w.movementType)}${['reserve','frequency','jewels','specAccuracy','complications','movementNotes'].map(k=>field(k,w)).join('')}</div><h3 style="margin:8px 0 12px">${isWish?'Покупка в будущем':'Покупка и состояние'}</h3><div class="fields">${isWish?field('target',w)+selectField('priority','Приоритет',['Хочу','Высокий','Низкий'].map(x=>[x,x]),w.priority):['purchaseDate','paid','value','lastService','interval','completeness','seller'].map(k=>field(k,w)).join('')+selectField('status','Состояние',statuses.map((x,i)=>[x,statusNames[i]]),w.status||'good')}${field('link',w)}${field('notes',w)}</div><div class="notice">Фотографии сохраняются локально, в сжатом виде. Цены вводятся в рублях без конвертации. Пустая оценка не считается нулевой.</div></form>`,`<button data-close>Отмена</button><button type="submit" form="watchForm" class="primary" id="saveWatch">Сохранить</button>`);$('#watchForm').addEventListener('submit',async e=>{e.preventDefault();if(photoJobs)return;let fd=new FormData(e.target),updated={...w,id:original?.id||uid(),kind,created:original?.created||new Date().toISOString(),updated:new Date().toISOString(),...pendingPhotos};for(let [k,v] of fd){if(typeof v!=='string')continue;updated[k]=['paid','value','target','interval'].includes(k)?(v===''?null:Number(v)):v.trim()}if(!updated.brand){toast('Укажите марку часов');return}if(original)state.watches=state.watches.map(x=>x.id===original.id?updated:x);else state.watches.push(updated);editing=false;$('#dlg').close();const saved=await save();tab=kind==='archive'?'archive':kind;detailId=updated.id;render();window.scrollTo(0,0);toast(saved?'Карточка сохранена':'Карточка в текущем сеансе — сделайте копию')})}
-async function compress(file){if(!file||!file.type.startsWith('image/'))throw Error('Выберите изображение');if(file.size>35*1024*1024)throw Error('Файл больше 35 МБ');let url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();let ratio=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*ratio));c.height=Math.max(1,Math.round(img.naturalHeight*ratio));let ctx=c.getContext('2d');ctx.fillStyle='#201b17';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.84)}finally{URL.revokeObjectURL(url)}}
-function updatePreview(key){let p=$('#preview-'+key);if(p)p.innerHTML=pendingPhotos[key]?`<img src="${esc(pendingPhotos[key])}" alt="Фото">`:icon('watch',40)}
-function logEditor(k,id=null,day=null){let old=id?state[k].find(l=>l.id===id):null,watchId=old?.watchId||detailId||calendarFilter||'',date=old?.date||day||today(),titleText={wear:'Отметка ношения',accuracy:'Замер точности',service:'Обслуживание'}[k];let wList=[...active(),...archived()];if(!wList.length){toast('Сначала добавьте часы в коллекцию');return}showDialog(titleText,`<form id="logForm"><div class="field"><label>Часы</label><select name="watchId" required><option value="">Выберите часы</option>${wList.map(w=>`<option value="${esc(w.id)}" ${watchId===w.id?'selected':''}>${esc(title(w))}</option>`).join('')}</select></div><div class="field"><label>Дата</label><input name="date" type="date" required max="${today()}" value="${esc(date)}"></div>${k==='accuracy'?`<div class="field"><label>Отклонение, секунд в сутки (со знаком)</label><input type="number" step="any" name="rate" required value="${old?.rate??''}" placeholder="Например, -3.5 или +5"></div>`:k==='service'?`<div class="field"><label>Тип работы</label><select name="type">${['Обслуживание','Ремонт','Замена батарейки','Регулировка хода','Проверка герметичности','Другое'].map(x=>`<option ${old?.type===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>Стоимость, ₽</label><input name="cost" type="number" min="0" step="any" value="${old?.cost??''}"></div><div class="field"><label>Состояние после работ</label><select name="newStatus"><option value="">Оставить без изменений</option>${statuses.map((x,i)=>`<option value="${x}">${statusNames[i]}</option>`).join('')}</select></div>`:''}<div class="field"><label>Примечание</label><textarea name="notes" maxlength="10000">${esc(old?.notes||'')}</textarea></div></form>`,`<button data-close>Отмена</button><button type="submit" form="logForm" class="primary">Сохранить</button>`);$('#logForm').addEventListener('submit',async e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),l={id:old?.id||uid(),watchId:f.watchId,date:f.date,notes:f.notes};if(k==='wear'&&state.wear.some(x=>x.watchId===l.watchId&&x.date===l.date&&x.id!==l.id)){toast('Эти часы уже отмечены на эту дату');return}if(k==='accuracy')l.rate=Number(f.rate);if(k==='service'){l.type=f.type;l.cost=f.cost===''?null:Number(f.cost);if(f.newStatus)watchBy(l.watchId).status=f.newStatus}if(old)state[k]=state[k].map(x=>x.id===id?l:x);else state[k].push(l);$('#dlg').close();await save();render();toast('Запись сохранена')})}
-function download(name,data,type){let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
-function backup(){download('Cabinet-'+today()+'.json',JSON.stringify(state),'application/json');toast('Резервная копия подготовлена')}
-function csv(){let keys=['kind','brand','model','ref','serial','year','paid','value','target','purchaseDate','lastService','status','caliber','movementType','notes'];let cell=v=>'"'+String(v??'').replace(/^[=+\-@\t\r]/,m=>"'"+m).replace(/"/g,'""')+'"';download('Cabinet-'+today()+'.csv','\ufeff'+['Раздел;Марка;Модель;Референс;Серийный номер;Год;Цена покупки ₽;Оценка ₽;Желаемая цена ₽;Дата покупки;Последнее обслуживание;Состояние;Калибр;Тип механизма;Описание',...state.watches.map(w=>keys.map(k=>cell(k==='kind'?{collection:'Коллекция',wish:'Вишлист',archive:'Архив'}[w.kind]:k==='status'?statusNames[statuses.indexOf(w.status)]||'':k==='lastService'?[w.lastService,...logs('service',w.id).map(l=>l.date)].filter(Boolean).sort().at(-1):w[k])).join(';'))].join('\r\n'),'text/csv;charset=utf-8')}
-function validateBackup(s){if(!s||s.version!==1||!['watches','wear','accuracy','service'].every(k=>Array.isArray(s[k])))throw Error('Неверный формат резервной копии Cabinet');let ids=new Set(),dateOK=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d)),idOK=x=>typeof x==='string'&&x.length>0&&x.length<=200,photoOK=x=>!x||typeof x==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x),watches=s.watches.map(w=>{if(!w||!idOK(w.id)||ids.has(w.id)||!['collection','wish','archive'].includes(w.kind)||typeof w.brand!=='string'||!photoOK(w.photo)||!photoOK(w.movementPhoto))throw Error('Повреждённая карточка');ids.add(w.id);let out={id:w.id,kind:w.kind,status:statuses.includes(w.status)?w.status:'good',priority:String(w.priority||'Хочу'),movementType:String(w.movementType||''),photo:w.photo||'',movementPhoto:w.movementPhoto||'',created:String(w.created||''),updated:String(w.updated||'')};for(let [k,,t] of textFields){let v=w[k];if(['paid','value','target','interval'].includes(k)){if(v!=null&&(typeof v!=='number'||!Number.isFinite(v)||v<0))throw Error('Некорректная цена или интервал');out[k]=v??null}else if(t==='date'){if(v&&!dateOK(v))throw Error('Некорректная дата');out[k]=v||''}else out[k]=String(v??'').slice(0,10000)}return out});let result={version:1,watches};for(let k of ['wear','accuracy','service']){let seen=new Set(),wearSeen=new Set();result[k]=s[k].map(l=>{if(!l||!idOK(l.id)||seen.has(l.id)||!ids.has(l.watchId)||!dateOK(l.date))throw Error('Повреждённый журнал');seen.add(l.id);if(k==='wear'){let key=l.watchId+'|'+l.date;if(wearSeen.has(key))throw Error('Повторная отметка в журнале');wearSeen.add(key)}let x={id:l.id,watchId:l.watchId,date:l.date,notes:String(l.notes||'').slice(0,10000)};if(k==='accuracy'){if(typeof l.rate!=='number'||!Number.isFinite(l.rate))throw Error('Некорректный замер');x.rate=l.rate}if(k==='service'){if(l.cost!=null&&(typeof l.cost!=='number'||!Number.isFinite(l.cost)||l.cost<0))throw Error('Некорректная стоимость');x.cost=l.cost??null;x.type=String(l.type||'Обслуживание')}return x})}return result}
-function settings(){showDialog('Данные и настройки',`<div class="notice">Все записи и фотографии находятся на этом устройстве. Сервер, аккаунт и интернет для работы не нужны после установки. Хранилище: ${persistMode==='idb'?'IndexedDB':persistMode==='local'?'локальное (ограничено по объёму)':'только текущий сеанс'}.</div><div class="panel"><h3>Резервные копии</h3><p class="muted">JSON содержит все карточки, фотографии, вишлист, архив, календарь и журналы. Храните копию отдельно от браузера.</p><button class="primary" style="width:100%" data-export>Выгрузить полную копию (JSON)</button><p><label for="importFile">Восстановить из файла JSON</label><input type="file" id="importFile" accept=".json,application/json"></p><p class="muted">Восстановление заменяет текущую коллекцию после подтверждения.</p><button style="width:100%" data-csv>Экспорт таблицы CSV</button></div><div class="panel"><h3>Установка</h3><p class="muted">Для версии PWA откройте приложение по HTTPS и выберите в меню браузера «Установить приложение» или «На главный экран». После первого открытия и загрузки ресурсов оно работает без интернета.</p><button style="width:100%" data-persist>Запросить постоянное хранилище</button></div><p class="muted">Cabinet · версия 1.0 · без внешней аналитики и рекламы.</p>`)}
-$('#settingsBtn').onclick=settings;
-$('#dlg').addEventListener('close',()=>{editing=false;editGeneration++;photoJobs=0});
-document.addEventListener('input',e=>{if(e.target.id==='search'){search=e.target.value;$('#watchList').innerHTML=cards(tab)}});
-document.addEventListener('change',async e=>{let t=e.target;if(t.id==='sort'){sort=t.value;$('#watchList').innerHTML=cards(tab)}else if(t.id==='filter'){filter=t.value;$('#watchList').innerHTML=cards(tab)}else if(t.id==='calendarFilter'){calendarFilter=t.value||null;render()}else if(t.dataset.photo&&t.files[0]){let key=t.dataset.photo,g=editGeneration;photoJobs++;if($('#saveWatch'))$('#saveWatch').disabled=true;try{let photo=await compress(t.files[0]);if(editing&&g===editGeneration){pendingPhotos[key]=photo;updatePreview(key)}}catch(err){toast(err.message||'Не удалось открыть фото')}finally{if(g===editGeneration){photoJobs--;if($('#saveWatch'))$('#saveWatch').disabled=photoJobs>0}}}else if(t.id==='importFile'&&t.files[0]){try{let imported=validateBackup(JSON.parse(await t.files[0].text()));if(!confirm(`Восстановить ${imported.watches.length} карточек? Текущие данные будут заменены. Сначала можно сохранить резервную копию.`)){t.value='';return}state=imported;const saved=await save();$('#dlg').close();calendarFilter=null;navigate('collection');toast(saved?'Резервная копия восстановлена':'Копия загружена только в текущий сеанс')}catch(err){toast(err.message||'Не удалось прочитать файл');t.value=''}}});
-function parseLog(v){let pos=v.indexOf(':');return [v.slice(0,pos),v.slice(pos+1)]}
-document.addEventListener('click',async e=>{let b=e.target.closest('button,[data-full]');if(!b)return;let d=b.dataset,w=watchBy(detailId);if(d.nav){calendarFilter=null;navigate(d.nav)}else if(d.detail){let selected=watchBy(d.detail);if(selected){tab=selected.kind;detail(d.detail)}}else if('back'in d){detailId=null;render()}else if(d.add)editor(d.add);else if(d.edit)editor(watchBy(d.edit).kind,d.edit);else if(d.acquire)editor('collection',d.acquire,true);else if('close'in d){editing=false;$('#dlg').close()}else if(d.clearphoto){pendingPhotos[d.clearphoto]='';updatePreview(d.clearphoto);let input=$('[data-photo="'+d.clearphoto+'"]');if(input)input.value=''}else if(d.full&&w){showDialog(d.full==='photo'?'Фото часов':'Фото механизма',`<img src="${esc(w[d.full])}" alt="Фото" style="width:100%;max-height:70vh;object-fit:contain">`)}else if(d.archive){let x=watchBy(d.archive);if(x){x.kind=x.kind==='archive'?'collection':'archive';await save();tab=x.kind;render();toast(x.kind==='archive'?'Перенесено в архив':'Возвращено в коллекцию')}}else if(d.delete){let x=watchBy(d.delete);if(x&&confirm(`Удалить «${title(x)}» вместе со всей историей?`)){state.watches=state.watches.filter(z=>z.id!==x.id);for(let k of ['wear','accuracy','service'])state[k]=state[k].filter(l=>l.watchId!==x.id);if(calendarFilter===x.id)calendarFilter=null;await save();detailId=null;render();toast('Карточка удалена')}}else if('wearToday'in d&&w){let existing=state.wear.find(l=>l.watchId===w.id&&l.date===today());if(existing)state.wear=state.wear.filter(l=>l.id!==existing.id);else state.wear.push({id:uid(),watchId:w.id,date:today(),notes:''});await save();render();toast(existing?'Отметка отменена':'Ношение отмечено')}else if(d.log)logEditor(d.log);else if(d.logedit){let [k,id]=parseLog(d.logedit);logEditor(k,id)}else if(d.logdelete){let [k,id]=parseLog(d.logdelete);if(confirm('Удалить запись?')){state[k]=state[k].filter(l=>l.id!==id);await save();render();toast('Запись удалена')}}else if('calendarWatch'in d&&w){calendarFilter=w.id;navigate('calendar');selectedDay=today();month=new Date(new Date().getFullYear(),new Date().getMonth(),1);render()}else if(d.month){month=new Date(month.getFullYear(),month.getMonth()+Number(d.month),1);let first=localDate(month);selectedDay=first.slice(0,7)===today().slice(0,7)?today():first;render()}else if(d.day){selectedDay=d.day;render()}else if('calendarAdd'in d){logEditor('wear',null,selectedDay)}else if('export'in d)backup();else if('csv'in d)csv();else if('persist'in d){try{let granted=await navigator.storage?.persist?.();toast(granted?'Постоянное хранилище разрешено':'Браузер не предоставил разрешение; делайте резервные копии')}catch{toast('Эта функция недоступна')}}});
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => typeof v === 'number' && Number.isFinite(v) ? v : 0;
+const fmt = v => new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(num(v));
+const today = () => new Date().toISOString().slice(0,10);
+const localDate = d => new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const dateText = d => d ? new Date(d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}) : '—';
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-'+Date.now()+'-'+Math.random().toString(16).slice(2));
+const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+const statuses = ['good','service','repair'];
+const statusNames = {good:'Отличное состояние', service:'Работают, но требуют обслуживания', repair:'Сломаны, требуют обслуживания или ремонта'};
+const priorities = ['Высокий','Средний','Низкий'];
+const serviceIntervalOptions = [1,2,3,4,5,6,7,8,10,12];
+const icons = {
+  collection:'⌚',calendar:'🗓',stats:'📊',service:'🛠',settings:'⚙',wish:'★',archive:'🗃',up:'↗',down:'↘',pin:'📌',gallery:'🖼'
+};
+const fieldsCommon = [
+  ['brand','Марка'],['model','Модель'],['ref','Референс'],['serial','Серийный номер'],['year','Год выпуска','number'],
+  ['caseMaterial','Материал корпуса'],['diameter','Диаметр, мм','number'],['thickness','Толщина, мм','number'],['lug','Размер между ушками, мм','number'],
+  ['glass','Стекло'],['water','Водозащита'],['strap','Ремешок / браслет'],['dial','Циферблат'],['completeness','Комплект']
+];
+const fieldsMovement = [
+  ['movementMaker','Производитель механизма'],['caliber','Калибр'],['reserve','Запас хода'],['frequency','Частота'],['jewels','Количество камней','number'],['specAccuracy','Паспортная точность'],['complications','Функции'],['movementNotes','Спецификация механизма','textarea']
+];
+const fieldsCollection = [
+  ['purchaseDate','Дата покупки','date'],['paid','Цена покупки, ₽','number'],['value','Текущая оценка, ₽','number'],['lastService','Дата последнего обслуживания','date'],['notes','Дополнительное описание','textarea']
+];
+const fieldsWish = [['target','Целевая цена, ₽','number'],['notes','Заметки','textarea']];
+const listKinds=['collection','wish','archive'];
+const sortOptions=[['custom','Мой порядок (вручную)'],['yearOld','Год выпуска: старые сначала'],['yearNew','Год выпуска: новые сначала'],['purchaseNew','Дата покупки: новые сначала'],['purchaseOld','Дата покупки: старые сначала'],['serviceNew','Последний сервис: недавние'],['serviceOld','Последний сервис: давние'],['new','Дата добавления: новые сначала'],['addedOld','Дата добавления: старые сначала'],['name','По названию'],['price','По цене'],['wear','По ношению']];
+const validSort=x=>sortOptions.some(o=>o[0]===x);
+const initial = () => ({version:2,watches:[],wear:[],accuracy:[],service:[],sortPrefs:{},customOrders:{}});
+let state = initial(), db = null, persistMode='memory', tab='collection', detailId=null, search='', sort='new', filter='all', month = new Date(new Date().getFullYear(), new Date().getMonth(), 1), selectedDay=today(), serviceView='all';
+let editing = false, pendingGallery = null, photoJobs = 0;
+function warn(s){ const el = $('#storageWarning'); el.textContent = s; el.classList.toggle('hidden', !s); }
+function titleOf(w){ return [w.brand, w.model].filter(Boolean).join(' ') || w.ref || 'Без названия'; }
+function openDB(){return new Promise((resolve,reject)=>{ if(!window.indexedDB) return reject(Error('IndexedDB недоступна')); const req=indexedDB.open('cabinet-watch-v2',1); req.onupgradeneeded=()=>req.result.createObjectStore('data'); req.onsuccess=()=>resolve(req.result); req.onerror=()=>reject(req.error); req.onblocked=()=>reject(Error('База заблокирована')); });}
+function dbGet(){return new Promise((resolve,reject)=>{ const req = db.transaction('data','readonly').objectStore('data').get('state'); req.onsuccess=()=>resolve(req.result); req.onerror=()=>reject(req.error); });}
+function dbPut(snapshot){return new Promise((resolve,reject)=>{ const tx=db.transaction('data','readwrite'); tx.objectStore('data').put(snapshot,'state'); tx.oncomplete=()=>resolve(); tx.onerror=()=>reject(tx.error); tx.onabort=()=>reject(tx.error); });}
+function normalizeWatch(w){
+  const out = {...w};
+  out.kind = ['collection','wish','archive'].includes(out.kind) ? out.kind : 'collection';
+  out.status = ({warn:'service',bad:'repair'}[out.status]) || (statuses.includes(out.status) ? out.status : 'good');
+  out.priority = priorities.includes(out.priority) ? out.priority : 'Средний';
+  out.photos = Array.isArray(out.photos) ? out.photos.filter(Boolean) : (out.photo ? [out.photo] : []);
+  out.movementPhotos = Array.isArray(out.movementPhotos) ? out.movementPhotos.filter(Boolean) : (out.movementPhoto ? [out.movementPhoto] : []);
+  out.photo = out.photos[0] || '';
+  out.movementPhoto = out.movementPhotos[0] || '';
+  out.coverType = out.coverType === 'movementPhotos' && out.movementPhotos.length ? 'movementPhotos' : 'photos';
+  out.coverIndex = Number.isFinite(out.coverIndex) ? clamp(out.coverIndex,0,Math.max(0,(out[out.coverType] || []).length-1)) : 0;
+  if(!(out[out.coverType] || []).length && out.coverType === 'photos' && out.movementPhotos.length){ out.coverType='movementPhotos'; out.coverIndex=0; }
+  if(!(out[out.coverType] || []).length && out.coverType === 'movementPhotos' && out.photos.length){ out.coverType='photos'; out.coverIndex=0; }
+  for(const key of ['paid','value','target','interval']) if(out[key] === '' || out[key] === undefined) out[key] = null;
+  if(out.interval != null) out.interval = Number(out.interval) || null;
+  if(out.paid != null) out.paid = Number(out.paid);
+  if(out.value != null) out.value = Number(out.value);
+  if(out.target != null) out.target = Number(out.target);
+  return out;
+}
+function normalizeState(s){
+  const src = s && typeof s === 'object' ? s : initial();
+  const res = {version:2,watches:[],wear:[],accuracy:[],service:[],sortPrefs:{},customOrders:{}};
+  res.watches = Array.isArray(src.watches) ? src.watches.map(normalizeWatch) : [];
+  res.wear = Array.isArray(src.wear) ? src.wear.map(x => ({id:String(x.id||uid()), watchId:String(x.watchId||''), date:String(x.date||''), notes:String(x.notes||'')})).filter(x => x.watchId && x.date) : [];
+  res.accuracy = Array.isArray(src.accuracy) ? src.accuracy.map(x => ({id:String(x.id||uid()), watchId:String(x.watchId||''), date:String(x.date||''), rate:Number(x.rate||0), notes:String(x.notes||'')})).filter(x => x.watchId && x.date) : [];
+  res.service = Array.isArray(src.service) ? src.service.map(x => ({id:String(x.id||uid()), watchId:String(x.watchId||''), date:String(x.date||''), type:String(x.type||'Обслуживание'), cost:x.cost===''||x.cost==null?null:Number(x.cost), notes:String(x.notes||'')})).filter(x => x.watchId && x.date) : [];
+  for(const kind of listKinds){
+    res.manualInitialized={...src.manualInitialized};
+    res.sortPrefs[kind]=validSort(src.sortPrefs?.[kind])?src.sortPrefs[kind]:'new';
+    const ids=res.watches.filter(w=>w.kind===kind).map(w=>w.id);
+    const prior=Array.isArray(src.customOrders?.[kind])?src.customOrders[kind].filter(id=>ids.includes(id)):[];
+    res.customOrders[kind]=[...new Set([...prior,...ids])];
+  }
+  return res;
+}
+async function init(){
+  try{
+    db = await openDB();
+    state = normalizeState((await dbGet()) || initial());
+    persistMode = 'idb';
+  }catch(err){
+    try{
+      state = normalizeState(JSON.parse(localStorage.getItem('cabinet-watch-v2') || 'null') || initial());
+      localStorage.setItem('cabinet-watch-v2', JSON.stringify(state));
+      persistMode = 'local';
+    }catch(err2){
+      state = normalizeState(initial());
+      persistMode = 'memory';
+      warn('Хранилище устройства недоступно. Данные сохранятся только до закрытия страницы — сразу делайте резервную копию.');
+    }
+  }
+  render();
+}
+let saveQueue = Promise.resolve();
+function save(){
+  const snapshot = normalizeState(JSON.parse(JSON.stringify(state)));
+  state = snapshot;
+  saveQueue = saveQueue.catch(()=>{}).then(async ()=>{
+    try{
+      if(persistMode === 'idb') await dbPut(snapshot);
+      else if(persistMode === 'local') localStorage.setItem('cabinet-watch-v2', JSON.stringify(snapshot));
+      else throw Error('no storage');
+      warn('');
+    }catch(err){ warn('Не удалось сохранить данные на устройстве. Экспортируйте резервную копию.'); throw err; }
+  });
+  return saveQueue.then(()=>true,()=>false);
+}
+let toastTimer;
+function toast(text){ const el = $('#toast'); el.textContent = text; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.add('hidden'), 2600); }
+const watchBy = id => state.watches.find(w => w.id === id);
+const active = () => state.watches.filter(w => w.kind === 'collection');
+const wish = () => state.watches.filter(w => w.kind === 'wish');
+const archived = () => state.watches.filter(w => w.kind === 'archive');
+const logs = (kind,id) => state[kind].filter(x => x.watchId === id).sort((a,b) => b.date.localeCompare(a.date));
+function serviceTotal(w){ return logs('service', w.id).reduce((sum, x) => sum + num(x.cost), 0); }
+function invested(w){ return num(w.paid) + serviceTotal(w); }
+function lastServiceDate(w){ return [w.lastService, ...logs('service', w.id).map(x => x.date)].filter(Boolean).sort().at(-1) || ''; }
+function dueDate(w){ const last = lastServiceDate(w); if(!last || !w.interval) return ''; const d = new Date(last+'T12:00:00'); d.setFullYear(d.getFullYear()+Number(w.interval)); return localDate(d); }
+function overdue(w){ const due = dueDate(w); return !!due && due < today(); }
+function coverUrl(w){ w = normalizeWatch(w); const list = w[w.coverType] || []; return list[w.coverIndex] || w.photos[0] || w.movementPhotos[0] || ''; }
+function photoCount(w){ return (w.photos?.length || 0) + (w.movementPhotos?.length || 0); }
+function imageHtml(src, alt=''){ return src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">` : `<div class="placeholder">Изображение не добавлено</div>`; }
+function navigate(next){ detailId=null; if(next !== tab){ search=''; filter='all'; } tab = next; render(); window.scrollTo(0,0); }
+function openDetail(id){ const w = watchBy(id); if(!w) return; detailId=id; render(); window.scrollTo(0,0); }
+function sectionTabs(current){ return `<div class="tabs"><button class="tab ${current==='collection'?'active':''}" data-tab="collection">Коллекция</button><button class="tab ${current==='wish'?'active':''}" data-tab="wish">Вишлист</button><button class="tab ${current==='archive'?'active':''}" data-tab="archive">Бывшие часы</button></div>`; }
+function renderNav(){
+  const items = [
+    ['collection','Коллекция',icons.collection],
+    ['calendar','Календарь',icons.calendar],
+    ['stats','Статистика',icons.stats],
+    ['service','Обслуживание',icons.service],
+    ['settings','Настройки',icons.settings]
+  ];
+  $('#nav').innerHTML = items.map(([key,label,icon]) => `<button class="${tab===key?'active':''}" data-nav="${key}"><span>${icon}</span><span>${label}</span></button>`).join('');
+}
+function render(){
+  sort=state.sortPrefs?.[tab]||'new';
+  renderNav();
+  if(detailId && watchBy(detailId)) $('#main').innerHTML = detailView(watchBy(detailId));
+  else if(tab === 'collection') $('#main').innerHTML = collectionView();
+  else if(tab === 'wish') $('#main').innerHTML = listView('wish');
+  else if(tab === 'archive') $('#main').innerHTML = listView('archive');
+  else if(tab === 'calendar') $('#main').innerHTML = calendarView();
+  else if(tab === 'stats') $('#main').innerHTML = statsView();
+  else if(tab === 'service') $('#main').innerHTML = serviceViewPage();
+  else $('#main').innerHTML = collectionView();
+}
+function summary(){
+  const arr = active();
+  const totalPaid = arr.reduce((sum,w)=>sum+num(w.paid),0);
+  const valued = arr.filter(w => w.value != null);
+  const totalValue = valued.reduce((sum,w)=>sum+num(w.value),0);
+  const comparable = valued.filter(w => w.paid != null);
+  const delta = comparable.reduce((sum,w)=>sum+(num(w.value)-num(w.paid)),0);
+  const base = comparable.reduce((sum,w)=>sum+num(w.paid),0);
+  const newest = [...arr].filter(w => w.purchaseDate).sort((a,b)=>b.purchaseDate.localeCompare(a.purchaseDate))[0];
+  const oldest = [...arr].filter(w => w.year).sort((a,b)=>Number(a.year)-Number(b.year))[0];
+  return {arr,totalPaid,totalValue,valued,delta,base,newest,oldest};
+}
+function summaryBlock(title, value, subtitle, stats, countWord){
+  return `<div class="summary"><div class="smallcaps">${esc(subtitle)}</div><h2 class="page-title" style="font-size:48px;margin-top:6px">${esc(title)}</h2><div class="money">${value}</div><div class="muted">${countWord}</div><div class="grid4">${stats}</div></div>`;
+}
+function collectionView(){
+  const s = summary();
+  const changeText = s.base ? `${s.delta > 0 ? '+' : ''}${fmt(s.delta)} · ${(s.delta>=0?'+':'') + (100*s.delta/s.base).toFixed(1).replace('.',',')}%` : 'Нет данных';
+  const stats = [
+    ['Количество часов', String(s.arr.length)],
+    ['Стоимость покупки', fmt(s.totalPaid)],
+    ['Текущая оценка', s.valued.length ? fmt(s.totalValue) : '—'],
+    ['Изменение стоимости', changeText],
+  ].map(([l,v]) => `<div class="stat"><div class="stat-label">${esc(l)}</div><div class="stat-value">${esc(v)}</div></div>`).join('');
+  return `${summaryBlock('Моя коллекция', s.valued.length ? fmt(s.totalValue) : '—', 'Коллекция времени', stats, `${s.arr.length} шт. · последнее приобретение: ${s.newest ? esc(titleOf(s.newest)) : '—'} · самые старые: ${s.oldest ? esc(titleOf(s.oldest)) : '—'}`)}${sectionTabs('collection')}${listTools('collection')}<div class="cards">${cards('collection')}</div>`;
+}
+function listView(kind){
+  const arr = kind === 'wish' ? wish() : archived();
+  const high = arr.filter(w => (w.priority||'') === 'Высокий').length;
+  const mid = arr.filter(w => (w.priority||'') === 'Средний').length;
+  const low = arr.filter(w => (w.priority||'') === 'Низкий').length;
+  const stats = kind === 'wish'
+    ? [`<div class="stat"><div class="stat-label">Высокий приоритет</div><div class="stat-value">${high}</div></div>`,`<div class="stat"><div class="stat-label">Средний приоритет</div><div class="stat-value">${mid}</div></div>`,`<div class="stat"><div class="stat-label">Низкий приоритет</div><div class="stat-value">${low}</div></div>`,`<div class="stat"><div class="stat-label">Всего в вишлисте</div><div class="stat-value">${arr.length}</div></div>`].join('')
+    : [`<div class="stat"><div class="stat-label">Часов в архиве</div><div class="stat-value">${arr.length}</div></div>`,`<div class="stat"><div class="stat-label">Требуют сервиса</div><div class="stat-value">${arr.filter(overdue).length}</div></div>`,`<div class="stat"><div class="stat-label">История сохранена</div><div class="stat-value">Да</div></div>`,`<div class="stat"><div class="stat-label">Можно вернуть</div><div class="stat-value">В коллекцию</div></div>`].join('');
+  return `${summaryBlock(kind==='wish'?'Вишлист':'Архив коллекции', kind==='wish'?String(arr.length):String(arr.length), kind==='wish'?'Отслеживаемые желаемые часы':'Бывшие часы', stats, kind==='wish'?'Карточки из вишлиста можно перенести в коллекцию одной кнопкой.':'Сведения о покупке, сервисе и периоде владения сохранены.')}${sectionTabs(kind)}${listTools(kind)}<div class="cards">${cards(kind)}</div>`;
+}
+function listTools(kind){
+  return `<div class="row between" style="margin:14px 0 10px"><div><h3 class="section-title" style="font-size:42px;margin:0">${kind==='collection'?'Коллекция':kind==='wish'?'Желаемые часы':'Бывшие часы'} (${kind==='collection'?active().length:kind==='wish'?wish().length:archived().length})</h3></div><button class="btn" data-add="${kind==='archive'?'collection':kind}">+ Добавить</button></div><div class="toolbar"><div class="searchbox field-grow"><input id="search" placeholder="Поиск по марке, модели, референсу…" value="${esc(search)}"><select id="sort" aria-label="Порядок карточек">${sortOptions.map(([key,label])=>`<option value="${key}" ${sort===key?'selected':''}>${esc(label)}</option>`).join('')}</select></div>${kind==='collection'?`<select id="filter" style="min-width:260px"><option value="all">Все состояния</option>${statuses.map(x=>`<option value="${x}" ${filter===x?'selected':''}>${statusNames[x]}</option>`).join('')}</select>`:''}</div>${sort==='custom'?'<p class="order-help">Перетаскивай карточки за ручку «⠿ Переместить» или используй стрелки ↑ ↓. Порядок сохранится автоматически.</p>':''}`;
+}
+function compareKnown(a,b,descending=false){
+  const missing=x=>x===null||x===undefined||x===''||(typeof x==='number'&&!Number.isFinite(x));
+  if(missing(a)||missing(b))return missing(a)?(missing(b)?0:1):-1;
+  const c=typeof a==='number'&&typeof b==='number'?a-b:String(a).localeCompare(String(b));
+  return descending?-c:c;
+}
+function filteredCards(kind, ignoreFilters=false, mode=state.sortPrefs?.[kind]||'new'){
+  let arr=state.watches.filter(w=>w.kind===kind);
+  if(!ignoreFilters&&search){const q=search.toLowerCase();arr=arr.filter(w=>[titleOf(w),w.ref,w.caliber,w.notes,w.brand,w.model].join(' ').toLowerCase().includes(q));}
+  if(!ignoreFilters&&kind==='collection'&&filter!=='all')arr=arr.filter(w=>w.status===filter);
+  const order=state.customOrders?.[kind]||[], pos=new Map(order.map((id,i)=>[id,i]));
+  const year=w=>String(w.year||'').trim()&&Number(w.year)>0?Number(w.year):null;
+  const cmp=(a,b)=>{
+    switch(mode){
+      case 'custom':return (pos.get(a.id)??1e9)-(pos.get(b.id)??1e9);
+      case 'yearOld':return compareKnown(year(a),year(b));
+      case 'yearNew':return compareKnown(year(a),year(b),true);
+      case 'purchaseOld':return compareKnown(a.purchaseDate,b.purchaseDate);
+      case 'purchaseNew':return compareKnown(a.purchaseDate,b.purchaseDate,true);
+      case 'serviceOld':return compareKnown(lastServiceDate(a),lastServiceDate(b));
+      case 'serviceNew':return compareKnown(lastServiceDate(a),lastServiceDate(b),true);
+      case 'addedOld':return compareKnown(a.created,b.created);
+      case 'name':return titleOf(a).localeCompare(titleOf(b),'ru');
+      case 'price':return compareKnown(kind==='wish'?a.target:a.value??a.paid,kind==='wish'?b.target:b.value??b.paid,true);
+      case 'wear':return logs('wear',b.id).length-logs('wear',a.id).length;
+      default:return compareKnown(a.created,b.created,true);
+    }
+  };
+  return arr.sort((a,b)=>cmp(a,b)||titleOf(a).localeCompare(titleOf(b),'ru')||String(a.id).localeCompare(String(b.id)));
+}
+function manualTools(w,index,total){
+  return `<div class="order-tools"><span class="order-pos">${index+1}/${total}</span><button type="button" class="drag-handle" data-drag="${esc(w.id)}" aria-label="Перетащить карточку">⠿ Переместить</button><button type="button" data-move="${esc(w.id)}" data-step="-1" ${index===0?'disabled':''} aria-label="Выше">↑</button><button type="button" data-move="${esc(w.id)}" data-step="1" ${index===total-1?'disabled':''} aria-label="Ниже">↓</button></div>`;
+}
+async function moveCard(from,to){
+  if(from===to||state.sortPrefs[tab]!=='custom')return;
+  const visible=filteredCards(tab).map(w=>w.id), i=visible.indexOf(from), j=visible.indexOf(to);
+  if(i<0||j<0)return;
+  visible.splice(i,1);visible.splice(j,0,from);
+  const shown=new Set(visible);let k=0;
+  state.customOrders[tab]=filteredCards(tab,true,'custom').map(w=>shown.has(w.id)?visible[k++]:w.id);
+  const saved=save();render();if(!await saved)toast('Не удалось сохранить порядок — выгрузи резервную копию');
+}
+
+function cardRibbon(w){
+  if(w.kind === 'collection' && overdue(w)) return `<div class="ribbon">Пора обслужить</div>`;
+  if(w.kind === 'wish') return `<div class="ribbon ${w.priority==='Высокий'?'':'gold'}">${esc(w.priority)} приоритет</div>`;
+  if(w.kind === 'archive') return `<div class="ribbon gray">${overdue(w)?'Требуется сервис':'В архиве'}</div>`;
+  return '';
+}
+function cards(kind){
+  const arr = filteredCards(kind);
+  if(!arr.length) return `<div class="empty-box">${kind==='wish'?'Добавь желаемые часы — потом их можно перевести в коллекцию.':kind==='archive'?'Вкладка бывших часов пока пуста.':'Коллекция пока пуста.'}</div>`;
+  return arr.map((w,index) => {
+    const cover = coverUrl(w);
+    const thumbs = [w.photos[0], w.movementPhotos[0]].filter((_,i)=>true).map((src,i)=>`<button class="thumb ${src?'':'empty'}" data-detail="${esc(w.id)}">${src?`<img src="${esc(src)}" alt="">`:'<div class="thumb empty">Нет фото</div>'}${src?`<span class="count-badge">${i===0?'Часы':'Мех.'}</span>`:''}</button>`).join('');
+    const mainLines = kind === 'wish'
+      ? [`<div class="line"><span>Целевая цена</span><span>${w.target != null ? fmt(w.target) : '—'}</span></div>`,`<div class="line"><span>Приоритет</span><span>${esc(w.priority || 'Средний')}</span></div>`,`<div class="line"><span>Заметки</span><span>${esc((w.notes||'').slice(0,90) || '—')}</span></div>`].join('')
+      : [`<div class="line"><span>Цена покупки</span><span>${w.paid != null ? fmt(w.paid) : '—'}</span></div>`,`<div class="line"><span>Обслуживание (всего)</span><span>${fmt(serviceTotal(w))}</span></div>`,`<div class="line"><span>Всего вложено</span><span>${fmt(invested(w))}</span></div>`].join('');
+    const action = kind==='wish'
+      ? `<button class="btn" data-acquire="${esc(w.id)}">+ В коллекцию</button>`
+      : kind==='archive'
+      ? `<button class="btn subtle" data-restore="${esc(w.id)}">↩ Вернуть</button>`
+      : `<div class="pill">${esc(statusNames[w.status])}</div>`;
+    return `<article class="card" data-card-id="${esc(w.id)}"><button class="card-media" data-detail="${esc(w.id)}">${cardRibbon(w)}${cover ? imageHtml(cover,titleOf(w)) : '<div class="placeholder">Добавь фото часов или механизма</div>'}<span class="pin-badge">${icons.pin}</span><span class="count-badge">${photoCount(w)} фото</span></button><div class="card-body"><div class="card-maker">${esc(w.brand || 'Без марки')}</div><div class="card-model">${esc(w.model || w.ref || 'Без модели')}</div><div class="card-lines">${mainLines}</div>${state.sortPrefs[kind]==='custom'?manualTools(w,index,arr.length):''}</div><div class="thumbcol">${thumbs}${action}</div></article>`;
+  }).join('');
+}
+function detailView(w){
+  const serviceLogs = logs('service', w.id);
+  const wear = logs('wear', w.id);
+  const accuracy = logs('accuracy', w.id);
+  const due = dueDate(w);
+  const cover = coverUrl(w);
+  const galleryBlock = (key, label) => {
+    const list = w[key] || [];
+    return `<div class="panel"><div class="row between"><h3 class="panel-title">${esc(label)} (${list.length})</h3><div class="muted">Нажми «Обложка», чтобы закрепить изображение на карточке</div></div>${list.length ? `<div class="gallery-grid">${list.map((src, idx) => `<div class="gallery-item ${(w.coverType===key && w.coverIndex===idx)?'active':''}">${imageHtml(src,label)}<div class="gallery-meta"><span>${idx+1}</span><button class="btn subtle" data-cover="${key}:${idx}:${esc(w.id)}">${(w.coverType===key && w.coverIndex===idx)?'Обложка':'Сделать обложкой'}</button></div></div>`).join('')}</div>` : `<div class="empty-box">Фото пока нет</div>`}</div>`;
+  };
+  const watchFields = [
+    ['Марка',w.brand],['Модель',w.model],['Референс',w.ref],['Серийный номер',w.serial],['Год выпуска',w.year],['Материал корпуса',w.caseMaterial],['Диаметр, мм',w.diameter],['Толщина, мм',w.thickness],['Размер между ушками, мм',w.lug],['Стекло',w.glass],['Водозащита',w.water],['Ремешок / браслет',w.strap],['Циферблат',w.dial],['Комплект',w.completeness]
+  ];
+  const moveFields = [
+    ['Производитель механизма',w.movementMaker],['Калибр',w.caliber],['Тип механизма',w.movementType],['Запас хода',w.reserve],['Частота',w.frequency],['Количество камней',w.jewels],['Паспортная точность',w.specAccuracy],['Функции',w.complications],['Спецификация механизма',w.movementNotes]
+  ];
+  return `<div class="detail-shell"><div class="detail-header"><div><button class="btn subtle" data-back>← Назад</button></div><div class="top-actions"><button class="btn subtle" data-edit="${esc(w.id)}">Редактировать</button>${w.kind==='wish'?`<button class="btn" data-acquire="${esc(w.id)}">В коллекцию</button>`:w.kind==='archive'?`<button class="btn subtle" data-restore="${esc(w.id)}">Вернуть в коллекцию</button>`:`<button class="btn subtle" data-archive="${esc(w.id)}">В бывшие часы</button>`}<button class="btn subtle" data-delete="${esc(w.id)}">Удалить</button></div></div><section class="detail-hero"><div class="detail-cover">${cover ? imageHtml(cover,titleOf(w)) : '<div class="placeholder">Добавь фото часов или механизма</div>'}</div><div><div class="detail-title">${esc(w.brand || 'Без марки')}</div><div class="detail-sub">${esc(w.model || w.ref || 'Часы')}</div><div class="row" style="margin-top:12px">${w.kind!=='wish'?`<span class="pill">${esc(statusNames[w.status])}</span>`:''}${due?`<span class="pill">Интервал: ${esc(String(w.interval||'—'))} лет</span>`:''}${w.kind==='wish'?`<span class="pill">${esc(w.priority)}</span>`:''}</div><div class="card-lines" style="margin-top:18px">${w.kind==='wish'?`<div class="line"><span>Целевая цена</span><span>${w.target!=null?fmt(w.target):'—'}</span></div>`:`<div class="line"><span>Цена покупки</span><span>${w.paid!=null?fmt(w.paid):'—'}</span></div><div class="line"><span>Обслуживание (всего)</span><span>${fmt(serviceTotal(w))}</span></div><div class="line"><span>Всего вложено</span><span>${fmt(invested(w))}</span></div>`}</div></div></section>${galleryBlock('photos','Фото часов')}${galleryBlock('movementPhotos','Фото механизма')}<div class="columns"><div class="panel green"><h3 class="panel-title">Дополнительное описание</h3>${w.notes?`<div style="font-size:18px;line-height:1.55">${esc(w.notes).replace(/\n/g,'<br>')}</div>`:'<div class="muted">Описание пока не добавлено.</div>'}</div><div class="panel green"><h3 class="panel-title">Состояние часов</h3><div class="statusgrid">${statuses.map(st=>`<div class="statuspill ${w.status===st?'active':''}">${esc(statusNames[st])}</div>`).join('')}</div></div></div><div class="columns"><div class="panel green"><h3 class="panel-title">Паспорт часов</h3>${watchFields.map(([l,v])=>v?`<div class="kv"><span>${esc(l)}</span><span>${esc(v)}</span></div>`:'').join('') || '<div class="muted">Поля пока пустые.</div>'}</div><div class="panel green"><h3 class="panel-title">Механизм</h3>${moveFields.map(([l,v])=>v?`<div class="kv"><span>${esc(l)}</span><span>${esc(v)}</span></div>`:'').join('') || '<div class="muted">Спецификация механизма пока не заполнена.</div>'}</div></div>${w.kind!=='wish'?`<div class="columns"><div class="panel green"><div class="row between"><h3 class="panel-title">История обслуживания (${serviceLogs.length})</h3><button class="btn" data-log="service">+ Добавить обслуживание</button></div>${serviceLogs.length?`<div class="service-list">${serviceLogs.map(x=>`<div class="service-row"><div><strong>${dateText(x.date)}</strong><div class="muted">${esc(x.type||'Обслуживание')}</div>${x.notes?`<div class="muted">${esc(x.notes)}</div>`:''}</div><div class="row"><strong>${x.cost!=null?fmt(x.cost):'—'}</strong><button class="btn subtle" data-logedit="service:${esc(x.id)}">Изм.</button><button class="btn subtle" data-logdelete="service:${esc(x.id)}">Удалить</button></div></div>`).join('')}</div>`:'<div class="empty-box">Записей обслуживания пока нет.</div>'}</div><div class="panel green"><h3 class="panel-title">Сервис и итог</h3><div class="kv"><span>Дата последнего обслуживания</span><span>${dateText(lastServiceDate(w))}</span></div><div class="kv"><span>Интервал обслуживания</span><span>${w.interval?`${esc(String(w.interval))} лет`:'—'}</span></div><div class="kv"><span>Следующее обслуживание</span><span>${due?dateText(due):'—'}</span></div><div class="kv"><span>Цена покупки</span><span>${w.paid!=null?fmt(w.paid):'—'}</span></div><div class="kv"><span>Обслуживание (всего)</span><span>${fmt(serviceTotal(w))}</span></div><div class="kv"><span>Всего вложено</span><span>${fmt(invested(w))}</span></div>${overdue(w)?`<div class="alert" style="margin-top:14px"><strong>Требуется обслуживание</strong><div>Интервал обслуживания (${esc(String(w.interval))} лет) истёк ${dateText(due)}.</div></div>`:''}</div></div><div class="columns"><div class="panel"><div class="row between"><h3 class="panel-title">Календарь ношения</h3><button class="btn subtle" data-weartoday="${esc(w.id)}">${wear.some(x=>x.date===today())?'Отменить сегодня':'Носил сегодня'}</button></div><div class="kv"><span>Отмечено дней</span><span>${wear.length}</span></div><div class="kv"><span>Открыть календарь</span><span><button class="btn subtle" data-calendarwatch="${esc(w.id)}">Перейти</button></span></div></div><div class="panel"><div class="row between"><h3 class="panel-title">Точность хода</h3><button class="btn subtle" data-log="accuracy">+ Замер</button></div>${accuracy.length?accuracy.slice(0,5).map(x=>`<div class="kv"><span>${dateText(x.date)}</span><span>${x.rate>0?'+':''}${x.rate} с/сут</span></div>`).join(''):`<div class="muted">Замеров пока нет.</div>`}</div></div>`:''}</div>`;
+}
+function calendarView(){
+  const y = month.getFullYear(), m = month.getMonth();
+  const first = (new Date(y,m,1).getDay()+6)%7;
+  const days = new Date(y,m+1,0).getDate();
+  const prefix = localDate(month).slice(0,7);
+  const entries = state.wear.filter(x => x.date.startsWith(prefix));
+  const counts = {};
+  entries.forEach(x => counts[x.watchId] = (counts[x.watchId]||0)+1);
+  const top = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+  const chosen = entries.filter(x => x.date === selectedDay);
+  return `<div class="summary"><div class="smallcaps">История ношения</div><h2 class="page-title" style="font-size:48px">Календарь</h2><div class="row between"><button class="btn subtle" data-month="-1">‹</button><div class="money" style="font-size:32px;margin:0">${month.toLocaleDateString('ru-RU',{month:'long',year:'numeric'})}</div><button class="btn subtle" data-month="1">›</button></div><div class="grid4"><div class="stat"><div class="stat-label">Дней с отметками</div><div class="stat-value">${new Set(entries.map(x=>x.date)).size}</div></div><div class="stat"><div class="stat-label">Чаще всего</div><div class="stat-value">${top ? esc(titleOf(watchBy(top[0])||{})) : '—'}</div></div><div class="stat"><div class="stat-label">Выбранный день</div><div class="stat-value">${dateText(selectedDay)}</div></div><div class="stat"><div class="stat-label">Записей</div><div class="stat-value">${chosen.length}</div></div></div></div><div class="panel green"><div class="calendar">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<div class="weekday">${d}</div>`).join('')}${'<div></div>'.repeat(first)}${Array.from({length:days},(_,i)=>{const d=localDate(new Date(y,m,i+1)); return `<button class="day ${d===today()?'today':''} ${d===selectedDay?'selected':''} ${entries.some(x=>x.date===d)?'logged':''}" data-day="${d}" ${d>today()?'disabled':''}>${i+1}</button>`;}).join('')}</div></div><div class="panel green"><div class="row between"><h3 class="panel-title">${dateText(selectedDay)}</h3><button class="btn" data-calendar-add ${selectedDay>today()?'disabled':''}>+ Часы</button></div>${chosen.length?chosen.map(x=>`<div class="service-row"><button class="btn subtle" data-detail="${esc(x.watchId)}">${esc(titleOf(watchBy(x.watchId)||{}))}</button><button class="btn subtle" data-logdelete="wear:${esc(x.id)}">Удалить</button></div>`).join(''):'<div class="empty-box">Нет отмеченных часов за этот день.</div>'}</div>`;
+}
+function statsView(){
+  const arr = active();
+  const wear = state.wear.filter(x => arr.some(w => w.id === x.watchId));
+  const ranking = arr.map(w => ({w,count:wear.filter(x => x.watchId === w.id).length})).sort((a,b)=>b.count-a.count).slice(0,6);
+  const max = Math.max(1, ...ranking.map(x=>x.count));
+  const valued = arr.filter(w=>w.value!=null && w.paid!=null);
+  return `<div class="summary"><div class="smallcaps">Показатели</div><h2 class="page-title" style="font-size:48px">Статистика</h2><div class="grid4"><div class="stat"><div class="stat-label">Часов в коллекции</div><div class="stat-value">${arr.length}</div></div><div class="stat"><div class="stat-label">Общая покупка</div><div class="stat-value">${fmt(arr.reduce((s,w)=>s+num(w.paid),0))}</div></div><div class="stat"><div class="stat-label">Текущая оценка</div><div class="stat-value">${fmt(arr.reduce((s,w)=>s+num(w.value),0))}</div></div><div class="stat"><div class="stat-label">Оценено часов</div><div class="stat-value">${valued.length}</div></div></div></div><div class="panel green"><h3 class="panel-title">Чаще всего носишь</h3>${ranking.length?`<div class="chart">${ranking.map(item=>`<div class="bar"><i style="height:${Math.round(item.count/max*100)||2}%"></i><div>${item.count}</div><div>${esc(item.w.brand || '—')}</div></div>`).join('')}</div>`:'<div class="empty-box">Пока нет статистики ношения.</div>'}</div><div class="panel green"><h3 class="panel-title">Сервис</h3><div class="service-list">${[...active()].sort((a,b)=>Number(overdue(b))-Number(overdue(a))).slice(0,8).map(w=>`<div class="service-row"><button class="btn subtle" data-detail="${esc(w.id)}">${esc(titleOf(w))}</button><div>${overdue(w)?'<span class="pill" style="color:#ffd3ce;border-color:rgba(193,68,59,.55)">Пора обслужить</span>':dueDate(w)?dateText(dueDate(w)):'—'}</div></div>`).join('') || '<div class="empty-box">Часов пока нет.</div>'}</div></div>`;
+}
+function serviceViewPage(){
+  const arr = [...active(), ...archived()].filter(w => w.kind !== 'wish');
+  const list = arr.filter(w => serviceView==='all' || (serviceView==='due' ? overdue(w) : !overdue(w))).sort((a,b)=>String(dueDate(a)||'9999').localeCompare(String(dueDate(b)||'9999')));
+  return `<div class="summary"><div class="smallcaps">Техобслуживание</div><h2 class="page-title" style="font-size:48px">Сервис</h2><div class="grid4"><div class="stat"><div class="stat-label">Всего часов</div><div class="stat-value">${arr.length}</div></div><div class="stat"><div class="stat-label">Пора обслужить</div><div class="stat-value">${arr.filter(overdue).length}</div></div><div class="stat"><div class="stat-label">Нормальный интервал</div><div class="stat-value">${arr.filter(w=>!overdue(w)).length}</div></div><div class="stat"><div class="stat-label">Расходы на сервис</div><div class="stat-value">${fmt(arr.reduce((s,w)=>s+serviceTotal(w),0))}</div></div></div></div><div class="toolbar"><select id="serviceView"><option value="all" ${serviceView==='all'?'selected':''}>Все</option><option value="due" ${serviceView==='due'?'selected':''}>Требуют обслуживания</option><option value="ok" ${serviceView==='ok'?'selected':''}>Ещё не пора</option></select></div><div class="cards">${list.length ? list.map(w=>`<div class="card"><button class="card-media" data-detail="${esc(w.id)}">${overdue(w)?'<div class="ribbon">Пора обслужить</div>':''}${coverUrl(w)?imageHtml(coverUrl(w),titleOf(w)):'<div class="placeholder">Нет фото</div>'}</button><div class="card-body"><div class="card-maker">${esc(w.brand || 'Без марки')}</div><div class="card-model">${esc(w.model || w.ref || 'Без модели')}</div><div class="card-lines"><div class="line"><span>Последний сервис</span><span>${dateText(lastServiceDate(w))}</span></div><div class="line"><span>Интервал</span><span>${w.interval?`${esc(String(w.interval))} лет`:'—'}</span></div><div class="line"><span>Следующее обслуживание</span><span>${dueDate(w)?dateText(dueDate(w)):'—'}</span></div><div class="line"><span>Сервис всего</span><span>${fmt(serviceTotal(w))}</span></div></div></div><div class="thumbcol"><button class="btn subtle" data-detail="${esc(w.id)}">Открыть</button><button class="btn" data-logwatch="${esc(w.id)}">+ Обслуживание</button></div></div>`).join('') : '<div class="empty-box">Нет часов по этому фильтру.</div>'}</div>`;
+}
+function fieldHtml(def,w){
+  const [key,label,type='text'] = def;
+  const wide = type === 'textarea';
+  const val = w[key] ?? '';
+  if(type === 'textarea') return `<div class="field wide"><label for="f-${key}">${esc(label)}</label><textarea id="f-${key}" name="${key}">${esc(val)}</textarea></div>`;
+  if(type === 'date') return `<div class="field"><label for="f-${key}">${esc(label)}</label><input id="f-${key}" name="${key}" type="date" value="${esc(val)}" max="${today()}"></div>`;
+  if(type === 'number') return `<div class="field"><label for="f-${key}">${esc(label)}</label><input id="f-${key}" name="${key}" type="number" step="any" min="0" value="${esc(val)}"></div>`;
+  return `<div class="field ${wide?'wide':''}"><label for="f-${key}">${esc(label)}</label><input id="f-${key}" name="${key}" value="${esc(val)}"></div>`;
+}
+function statusSelect(current){ return `<div class="field"><label for="f-status">Статус часов</label><select id="f-status" name="status">${statuses.map(st=>`<option value="${st}" ${current===st?'selected':''}>${esc(statusNames[st])}</option>`).join('')}</select></div>`; }
+function movementTypeSelect(current){ const list=['Не указан','Механика с ручным заводом','Автоматический','Кварцевый','Солнечный','Spring Drive','Электронный','Другой']; return `<div class="field"><label for="f-movementType">Тип механизма</label><select id="f-movementType" name="movementType">${list.map(x=>`<option value="${x==='Не указан'?'':x}" ${current===x?'selected':''}>${x}</option>`).join('')}</select></div>`; }
+function prioritySelect(current){ return `<div class="field"><label for="f-priority">Приоритет</label><select id="f-priority" name="priority">${priorities.map(x=>`<option value="${x}" ${current===x?'selected':''}>${x}</option>`).join('')}</select></div>`; }
+function intervalSelect(current){ return `<div class="field"><label for="f-interval">Интервал обслуживания</label><select id="f-interval" name="interval"><option value="">Не указан</option>${serviceIntervalOptions.map(x=>`<option value="${x}" ${String(current)===String(x)?'selected':''}>${x} ${x===1?'год':'лет'}</option>`).join('')}</select></div>`; }
+function showDialog(title, body, footer=''){
+  const dlg = $('#dlg');
+  if(dlg.open) dlg.close();
+  dlg.innerHTML = `<div class="dialog-head"><h2 style="font-size:34px;margin:0">${esc(title)}</h2><button class="btn subtle" data-close>Закрыть</button></div><div class="dialog-body">${body}</div>${footer?`<div class="dialog-foot">${footer}</div>`:''}`;
+  dlg.showModal();
+  dlg.scrollTop = 0;
+}
+function renderEditGallery(key, label){
+  const list = pendingGallery[key];
+  const watchId = pendingGallery.id || '';
+  return `<div class="uploadzone"><label>${esc(label)}</label><input type="file" accept="image/*" multiple data-gallery="${key}"><div class="muted" style="margin-top:8px">Можно добавлять несколько фото. Обложка карточки выбирается кнопкой «Обложка».</div>${list.length ? `<div class="edit-gallery">${list.map((src, idx)=>`<div class="edit-thumb ${(pendingGallery.coverType===key && pendingGallery.coverIndex===idx)?'active':''}">${imageHtml(src,label)}<div class="controls"><button type="button" class="btn subtle" data-setcover="${key}:${idx}">${(pendingGallery.coverType===key && pendingGallery.coverIndex===idx)?'Обложка':'Сделать обложкой'}</button><button type="button" class="btn subtle" data-removeimage="${key}:${idx}">Удалить</button></div></div>`).join('')}</div>` : '<div class="empty-box" style="margin-top:10px">Фото пока нет</div>'}</div>`;
+}
+function refreshGalleries(){if(!pendingGallery)return;for(const [key,label] of [['photos','Фото часов'],['movementPhotos','Фото механизма']]){const input=$(`[data-gallery="${key}"]`);if(input)input.closest('.uploadzone').outerHTML=renderEditGallery(key,label);}}
+function editor(kind, id=null, acquire=false){
+  const original = id ? watchBy(id) : null;
+  const base = original ? normalizeWatch({...original}) : normalizeWatch({kind,status:'good',priority:'Средний',photos:[],movementPhotos:[],purchaseDate:'',lastService:'',interval:5});
+  if(acquire){
+    base.kind = 'collection';
+    base.purchaseDate = base.purchaseDate || today();
+    base.status = 'good';
+    base.paid = base.paid ?? null;
+  }
+  pendingGallery = {id:base.id||'', photos:[...(base.photos||[])], movementPhotos:[...(base.movementPhotos||[])], coverType:base.coverType || 'photos', coverIndex:Number(base.coverIndex)||0};
+  editing = true; photoJobs = 0;
+  const isWish = (acquire ? false : kind === 'wish');
+  const body = `<form id="watchForm"><div class="fields"><div class="field wide">${renderEditGallery('photos','Фото часов')}</div><div class="field wide">${renderEditGallery('movementPhotos','Фото механизма')}</div>${fieldsCommon.map(def=>fieldHtml(def,base)).join('')}</div><h3 class="panel-title" style="font-size:30px;margin:14px 0 10px">Механизм</h3><div class="fields">${fieldsMovement.filter(def=>def[0]!=='movementType').map(def=>fieldHtml(def,base)).join('')}${movementTypeSelect(base.movementType || '')}</div><h3 class="panel-title" style="font-size:30px;margin:14px 0 10px">${isWish ? 'План покупки' : 'Покупка и состояние'}</h3><div class="fields">${isWish ? `${fieldHtml(fieldsWish[0],base)}${prioritySelect(base.priority||'Средний')}${fieldHtml(fieldsWish[1],base)}` : `${fieldsCollection.map(def=>fieldHtml(def,base)).join('')}${intervalSelect(base.interval)}${statusSelect(base.status||'good')}`}</div><div class="notice" style="margin-top:14px">Поля «Место покупки» и «Ссылка на часы» удалены по твоему запросу. Данные сохраняются офлайн на устройстве и входят в резервную копию.</div></form>`;
+  showDialog(acquire ? 'Добавить из вишлиста в коллекцию' : (original ? 'Редактировать часы' : isWish ? 'Новые желаемые часы' : 'Новые часы'), body, `<button class="btn subtle" data-close>Отмена</button><button class="btn" type="submit" form="watchForm" id="saveWatch">Сохранить</button>`);
+  $('#watchForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    if(photoJobs) return;
+    const fd = new FormData(e.target);
+    const updated = normalizeWatch({...base, id: base.id || uid(), kind: acquire ? 'collection' : kind, created: base.created || new Date().toISOString(), updated: new Date().toISOString(), photos:[...pendingGallery.photos], movementPhotos:[...pendingGallery.movementPhotos], coverType:pendingGallery.coverType, coverIndex:pendingGallery.coverIndex});
+    for(const [k,v] of fd.entries()){
+      if(typeof v !== 'string') continue;
+      if(['paid','value','target','interval'].includes(k)) updated[k] = v === '' ? null : Number(v);
+      else updated[k] = v.trim();
+    }
+    updated.photo = updated.photos[0] || '';
+    updated.movementPhoto = updated.movementPhotos[0] || '';
+    if(!updated.brand){ toast('Укажи марку часов'); return; }
+    if(original) state.watches = state.watches.map(w => w.id === original.id ? updated : w);
+    else state.watches.push(updated);
+    editing = false; $('#dlg').close();
+    const saved = await save();
+    tab = updated.kind;
+    detailId = updated.id;
+    render();
+    toast(saved ? 'Карточка сохранена' : 'Карточка сохранена только в текущем сеансе');
+  });
+}
+async function compress(file){
+  if(!file.type.startsWith('image/')) throw Error('Нужен файл изображения');
+  const bmp = await createImageBitmap(file);
+  const max = 1800;
+  let {width, height} = bmp;
+  const scale = Math.min(1, max / Math.max(width,height));
+  width = Math.max(1, Math.round(width*scale));
+  height = Math.max(1, Math.round(height*scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = width; canvas.height = height;
+  const ctx = canvas.getContext('2d', {alpha:false});
+  ctx.drawImage(bmp,0,0,width,height);
+  bmp.close();
+  let quality = .88;
+  let out = canvas.toDataURL('image/jpeg', quality);
+  while(out.length > 1300000 && quality > .55){ quality -= .07; out = canvas.toDataURL('image/jpeg', quality); }
+  return out;
+}
+function logEditor(kind, id=null, forcedDate=null, forcedWatchId=null){
+  const old = id ? state[kind].find(x => x.id === id) : null;
+  const date = old?.date || forcedDate || today();
+  const watchId = old?.watchId || forcedWatchId || detailId || '';
+  const title = {wear:'Отметка ношения', accuracy:'Замер точности', service:'Обслуживание'}[kind];
+  const sourceWatches = [...active(), ...archived()];
+  if(!sourceWatches.length){ toast('Сначала добавь часы в коллекцию'); return; }
+  const body = `<form id="logForm"><div class="fields"><div class="field"><label for="log-watch">Часы</label><select id="log-watch" name="watchId" required><option value="">Выбери часы</option>${sourceWatches.map(w=>`<option value="${esc(w.id)}" ${watchId===w.id?'selected':''}>${esc(titleOf(w))}</option>`).join('')}</select></div><div class="field"><label for="log-date">Дата</label><input id="log-date" type="date" name="date" value="${esc(date)}" max="${today()}" required></div>${kind==='accuracy'?`<div class="field"><label for="log-rate">Отклонение, с/сут</label><input id="log-rate" type="number" step="any" name="rate" value="${old?.rate??''}" required></div>`:''}${kind==='service'?`<div class="field"><label for="log-type">Тип работы</label><select id="log-type" name="type">${['Обслуживание','Ремонт','Замена батарейки','Регулировка хода','Проверка герметичности','Другое'].map(x=>`<option ${old?.type===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label for="log-cost">Стоимость, ₽</label><input id="log-cost" type="number" step="any" min="0" name="cost" value="${old?.cost??''}"></div><div class="field"><label for="log-status">Статус после работ</label><select id="log-status" name="newStatus"><option value="">Не менять</option>${statuses.map(st=>`<option value="${st}">${esc(statusNames[st])}</option>`).join('')}</select></div>`:''}<div class="field wide"><label for="log-notes">Примечание</label><textarea id="log-notes" name="notes">${esc(old?.notes||'')}</textarea></div></div></form>`;
+  showDialog(title, body, `<button class="btn subtle" data-close>Отмена</button><button class="btn" type="submit" form="logForm">Сохранить</button>`);
+  $('#logForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target));
+    const rec = {id:old?.id || uid(), watchId:f.watchId, date:f.date, notes:String(f.notes||'')};
+    if(kind==='wear' && state.wear.some(x => x.watchId === rec.watchId && x.date === rec.date && x.id !== rec.id)){ toast('Эти часы уже отмечены на эту дату'); return; }
+    if(kind==='accuracy') rec.rate = Number(f.rate);
+    if(kind==='service'){
+      rec.type = f.type;
+      rec.cost = f.cost === '' ? null : Number(f.cost);
+      if(f.newStatus){ const w = watchBy(rec.watchId); if(w) w.status = f.newStatus; }
+    }
+    if(old) state[kind] = state[kind].map(x => x.id === old.id ? rec : x); else state[kind].push(rec);
+    $('#dlg').close();
+    const saved = await save();
+    render();
+    toast(saved ? 'Запись сохранена' : 'Запись сохранена только в текущем сеансе');
+  });
+}
+function download(name, data, type){ const url = URL.createObjectURL(new Blob([data],{type})); const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500); }
+function backup(){ download('Cabinet-'+today()+'.json', JSON.stringify(normalizeState(state)), 'application/json'); toast('Резервная копия подготовлена'); }
+function csv(){
+  const rows = [['Раздел','Марка','Модель','Референс','Год','Цена покупки','Оценка','Желаемая цена','Сервис всего','Всего вложено','Последний сервис','Статус','Описание']];
+  state.watches.forEach(w => rows.push([{collection:'Коллекция',wish:'Вишлист',archive:'Бывшие часы'}[w.kind],w.brand,w.model,w.ref,w.year,w.paid,w.value,w.target,serviceTotal(w),invested(w),lastServiceDate(w),statusNames[w.status]||'',(w.notes||'').replace(/\n/g,' ') ]));
+  const cell = v => '"'+String(v??'').replace(/^[=+\-@\t\r]/, m => "'"+m).replace(/"/g,'""')+'"';
+  download('Cabinet-'+today()+'.csv', '\ufeff'+rows.map(r => r.map(cell).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
+}
+function validateBackup(obj){
+  if(!obj || typeof obj !== 'object' || !Array.isArray(obj.watches) || !Array.isArray(obj.wear) || !Array.isArray(obj.accuracy) || !Array.isArray(obj.service)) throw Error('Неверный формат резервной копии');
+  return normalizeState(obj);
+}
+function settings(){
+  showDialog('Данные и настройки', `<div class="notice">Все карточки, фотографии часов и механизма, сервисная история, вишлист и архив хранятся на устройстве. Интернет после установки не нужен.</div><div class="panel green"><h3 class="panel-title">Резервные копии</h3><div class="inline-actions"><button class="btn" data-export>Выгрузить полную копию JSON</button><button class="btn subtle" data-csv>Экспорт CSV</button></div><div class="field" style="margin-top:14px"><label for="importFile">Восстановить из JSON</label><input id="importFile" type="file" accept=".json,application/json"></div></div><div class="panel green"><h3 class="panel-title">Установка</h3><p class="muted">Для PWA открой приложение по HTTPS и выбери «Установить приложение» в браузере. После первого запуска оно может работать офлайн. Если браузер не даёт полноценную установку, всё равно можно добавить ярлык на главный экран.</p><button class="btn subtle" data-persist>Запросить постоянное хранилище</button></div><div class="muted">CABINET · версия 2.1 · без аналитики и рекламы.</div>`);
+}
+$('#settingsBtn').addEventListener('click', settings);
+$('#dlg').addEventListener('close', ()=>{ editing = false; pendingGallery = null; photoJobs = 0; });
+document.addEventListener('input', e => {
+  if(e.target.id === 'search'){ search = e.target.value; const area = $('.cards'); if(area && !detailId) area.innerHTML = cards(tab); }
+});
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if(t.id === 'sort' && listKinds.includes(tab) && validSort(t.value)){ if(t.value==='custom' && !state.manualInitialized?.[tab]){state.customOrders[tab]=filteredCards(tab,true).map(w=>w.id);state.manualInitialized={...state.manualInitialized,[tab]:true};} state.sortPrefs[tab]=t.value; const saved=save();render();if(!await saved)toast('Настройка не сохранена'); }
+  else if(t.id === 'filter'){ filter = t.value; render(); }
+  else if(t.id === 'serviceView'){ serviceView = t.value; render(); }
+  else if(t.dataset.gallery && t.files?.length){
+    const key=t.dataset.gallery, gallery=pendingGallery;
+    if(!gallery||!['photos','movementPhotos'].includes(key))return;
+    const files=[...t.files];const saveBtn=$('#saveWatch');if(saveBtn)saveBtn.disabled=true;
+    photoJobs+=files.length;
+    try{for(const file of files){const img=await compress(file);if(pendingGallery!==gallery||!editing)break;if(!gallery.photos.length&&!gallery.movementPhotos.length){gallery.coverType=key;gallery.coverIndex=0;}gallery[key].push(img);}}
+    catch(err){toast(err.message||'Не удалось загрузить фото');}
+    finally{if(pendingGallery===gallery){photoJobs-=files.length;refreshGalleries();const btn=$('#saveWatch');if(btn)btn.disabled=photoJobs>0;}}
+
+  }else if(t.id === 'importFile' && t.files[0]){
+    try{
+      const imported = validateBackup(JSON.parse(await t.files[0].text()));
+      if(!confirm(`Восстановить ${imported.watches.length} карточек? Текущие данные будут заменены.`)){ t.value=''; return; }
+      state = imported;
+      const saved = await save();
+      $('#dlg').close();
+      tab = 'collection'; detailId = null;
+      render();
+      toast(saved ? 'Резервная копия восстановлена' : 'Копия загружена только в текущем сеансе');
+    }catch(err){ toast(err.message || 'Не удалось прочитать файл'); t.value=''; }
+  }
+});
+function parseToken(str){ const idx = str.indexOf(':'); return [str.slice(0,idx), str.slice(idx+1)]; }
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button');
+  if(!b) return;
+  const d = b.dataset;
+  if(d.nav){ if(d.nav === 'settings'){ settings(); return; } navigate(d.nav); }
+  else if(d.tab){ navigate(d.tab); }
+  else if(d.move){const ids=filteredCards(tab).map(w=>w.id);const i=ids.indexOf(d.move);const to=ids[i+Number(d.step)];if(to)await moveCard(d.move,to);}
+  else if(d.detail){ openDetail(d.detail); }
+  else if('back' in d){ detailId = null; render(); }
+  else if(d.add){ editor(d.add); }
+  else if(d.edit){ const w = watchBy(d.edit); if(w) editor(w.kind, w.id); }
+  else if(d.acquire){const w=watchBy(d.acquire);if(w)editor('collection',w.id,true);}
+  else if(d.restore){ const w=watchBy(d.restore); if(!w) return; w.kind='collection'; const saved=await save(); tab='collection'; detailId=w.id; render(); toast(saved?'Часы возвращены в коллекцию':'Изменение сохранено только в текущем сеансе'); }
+  else if(d.archive){ const w=watchBy(d.archive); if(!w) return; w.kind='archive'; const saved=await save(); tab='archive'; detailId=w.id; render(); toast(saved?'Часы перенесены в бывшие часы':'Изменение сохранено только в текущем сеансе'); }
+  else if(d.delete){ const w=watchBy(d.delete); if(!w) return; if(!confirm(`Удалить «${titleOf(w)}» вместе со всей историей?`)) return; state.watches = state.watches.filter(x=>x.id!==w.id); for(const key of ['wear','accuracy','service']) state[key] = state[key].filter(x=>x.watchId!==w.id); detailId=null; const saved=await save(); render(); toast(saved?'Карточка удалена':'Удаление только в текущем сеансе'); }
+  else if(d.setcover && editing && pendingGallery){const [key,index]=d.setcover.split(':');pendingGallery.coverType=key;pendingGallery.coverIndex=Number(index);refreshGalleries();}
+  else if(d.cover){const [key,index,id]=d.cover.split(':');const w=watchBy(id);if(w){w.coverType=key;w.coverIndex=Number(index);const saved=await save();render();toast(saved?'Обложка обновлена':'Обложка не сохранена');}}
+  else if(d.removeimage && editing && pendingGallery){const [key,index]=d.removeimage.split(':');const i=Number(index);pendingGallery[key].splice(i,1);if(pendingGallery.coverType===key){if(i<pendingGallery.coverIndex)pendingGallery.coverIndex--;if(!pendingGallery[key].length){pendingGallery.coverType=pendingGallery.photos.length?'photos':'movementPhotos';pendingGallery.coverIndex=0;}else pendingGallery.coverIndex=Math.min(pendingGallery.coverIndex,pendingGallery[key].length-1);}refreshGalleries();}
+
+  else if(d.weartoday){ const w=watchBy(d.weartoday); if(!w) return; const existing=state.wear.find(x=>x.watchId===w.id&&x.date===today()); if(existing) state.wear = state.wear.filter(x=>x.id!==existing.id); else state.wear.push({id:uid(),watchId:w.id,date:today(),notes:''}); const saved=await save(); render(); toast(saved?(existing?'Отметка снята':'Ношение отмечено'):'Изменение сохранено только в текущем сеансе'); }
+  else if(d.calendarwatch){ const w=watchBy(d.calendarwatch); if(!w) return; tab='calendar'; detailId=null; selectedDay=today(); month=new Date(new Date().getFullYear(), new Date().getMonth(),1); render(); }
+  else if(d.month){ month = new Date(month.getFullYear(), month.getMonth()+Number(d.month), 1); selectedDay = localDate(new Date(month.getFullYear(), month.getMonth(), Math.min(new Date(month.getFullYear(),month.getMonth()+1,0).getDate(), 1))); render(); }
+  else if(d.day){ selectedDay = d.day; render(); }
+  else if('calendarAdd' in d){ logEditor('wear', null, selectedDay); }
+  else if(d.log){ if(detailId) logEditor(d.log, null, today(), detailId); else if(d.logwatch) logEditor('service', null, today(), d.logwatch); else logEditor(d.log); }
+  else if(d.logwatch){ logEditor('service', null, today(), d.logwatch); }
+  else if(d.logedit){ const [kind,id] = parseToken(d.logedit); logEditor(kind,id); }
+  else if(d.logdelete){ const [kind,id] = parseToken(d.logdelete); if(!confirm('Удалить запись?')) return; state[kind] = state[kind].filter(x=>x.id!==id); const saved = await save(); render(); toast(saved?'Запись удалена':'Изменение сохранено только в текущем сеансе'); }
+  else if('export' in d) backup();
+  else if('csv' in d) csv();
+  else if('persist' in d){ try{ const granted = await navigator.storage?.persist?.(); toast(granted ? 'Постоянное хранилище разрешено' : 'Браузер не подтвердил постоянное хранилище'); }catch{ toast('Эта функция недоступна'); } }
+  else if('close' in d){ $('#dlg').close(); }
+});
+let drag=null;
+function dragCleanup(){if(!drag)return;cancelAnimationFrame(drag.raf);drag.ghost?.remove();drag.card?.classList.remove('dragging');drag.target?.classList.remove('drop-target');drag=null;}
+function dragFrame(){if(!drag)return;const y=drag.y;const v=y<85?-Math.ceil((85-y)/8):y>innerHeight-115?Math.ceil((y-innerHeight+115)/8):0;if(v)window.scrollBy(0,v);const cards=[...document.querySelectorAll('[data-card-id]')].filter(el=>el!==drag.card);const hit=cards.find(el=>{const r=el.getBoundingClientRect();return y>=r.top&&y<=r.bottom;});if(drag.target!==hit){drag.target?.classList.remove('drop-target');drag.target=hit;hit?.classList.add('drop-target');}drag.raf=requestAnimationFrame(dragFrame);}
+document.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-drag]');if(!h||e.button!==0||drag||state.sortPrefs[tab]!=='custom')return;e.preventDefault();const card=h.closest('[data-card-id]');const ghost=document.createElement('div');ghost.className='drag-ghost';ghost.textContent=titleOf(watchBy(h.dataset.drag));document.body.appendChild(ghost);ghost.style.left=Math.max(8,Math.min(e.clientX-45,innerWidth-160))+'px';ghost.style.top=(e.clientY+16)+'px';drag={id:h.dataset.drag,card,ghost,x:e.clientX,y:e.clientY,pointer:e.pointerId,target:null,raf:0};card.classList.add('dragging');h.setPointerCapture?.(e.pointerId);dragFrame();});
+document.addEventListener('pointermove',e=>{if(!drag||drag.pointer!==e.pointerId)return;drag.y=e.clientY;drag.x=e.clientX;drag.ghost.style.left=Math.max(8,Math.min(e.clientX-45,innerWidth-160))+'px';drag.ghost.style.top=(e.clientY+16)+'px';});
+document.addEventListener('pointerup',e=>{if(!drag||drag.pointer!==e.pointerId)return;const from=drag.id,to=drag.target?.dataset.cardId;dragCleanup();if(to)moveCard(from,to);});
+document.addEventListener('pointercancel',dragCleanup);
+window.addEventListener('blur',dragCleanup);
 init();
-</script></body></html>
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(r=>r.update()).catch(()=>{});
+</script>
+</body>
+</html>
