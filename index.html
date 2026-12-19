@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1c120d">
+<meta name="theme-color" content="#070707">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="./manifest.json?v=photo1">
-<link rel="icon" href="./icon-192.png?v=photo1">
+<link rel="manifest" href="./manifest.json?v=26">
+<link rel="icon" href="./icon-192.png?v=26">
+<link rel="preload" as="image" href="./splash.png?v=26">
 <title>CABINET — коллекция времени</title>
 <style>
 :root{
@@ -201,9 +202,21 @@ html,body{background:#181613;font-size:15px;line-height:1.45}
 .photo-pickers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.photo-pickers .picker-button{position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;text-align:center;padding:9px 6px;border:1px solid rgba(168,131,83,.5);border-radius:10px;background:#243629;color:var(--text);font-size:13px;cursor:pointer;margin:0}.photo-pickers .picker-button input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0}.photo-pickers .picker-button:focus-within{outline:2px solid var(--gold)}
 
 .era-section{grid-column:1/-1;min-width:0;margin-bottom:8px}.era-heading{display:flex;justify-content:space-between;align-items:center;font:650 16px/1.4 system-ui;margin:6px 1px 10px;color:var(--gold);border-bottom:1px solid #554638;padding-bottom:8px}.era-heading span{font-weight:400;color:var(--muted);font-size:13px}.card-year{font-size:12px;color:var(--muted);margin:-5px 0 9px}.list-actions{gap:6px}.view-options{display:grid;gap:14px}.view-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#2a332a;border-radius:10px;font-size:14px;color:var(--text);margin:0}.view-switch input{width:22px;height:22px;flex:none;accent-color:#d2b185}.view-options label:not(.view-switch){font-size:14px}
+
+/* CABINET 2.6 */
+.tabs{grid-template-columns:repeat(var(--tab-count,4),minmax(0,1fr))}
+.tab{min-width:0;overflow-wrap:anywhere;padding:10px 3px}
+.card.no-prices>.card-media{aspect-ratio:4/5}
+.card.no-prices .card-model{margin-bottom:4px}
+.parts-notes{color:var(--muted);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:5px 0}
+#startupSplash{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#070707;overflow:hidden}
+#startupSplash img{width:min(100vw,540px,84dvh);height:auto;max-height:90dvh;object-fit:contain}
+@media(max-width:360px){.tab{font-size:12px}.tabs{gap:2px}}
 </style>
 </head>
 <body>
+<div id="startupSplash" aria-hidden="true"><img src="./splash.png?v=26" alt="" fetchpriority="high"></div>
+<script>setTimeout(()=>document.getElementById("startupSplash")?.remove(),3500);</script>
 <div class="wrap">
   <section class="header-scene">
     <div class="topbar">
@@ -253,14 +266,15 @@ const fieldsCollection = [
   ['purchaseDate','Дата покупки','date'],['paid','Цена покупки, ₽','number'],['value','Текущая оценка, ₽','number'],['lastService','Дата последнего обслуживания','date'],['notes','Дополнительное описание','textarea']
 ];
 const fieldsWish = [['target','Целевая цена, ₽','number'],['notes','Заметки','textarea']];
-const listKinds=['collection','wish','archive'];
+const listKinds=['collection','wish','archive','parts'];
+const listNames={collection:'Коллекция',wish:'Вишлист',archive:'Бывшие часы',parts:'Запчасти'};
 const sortOptions=[['custom','Мой порядок (вручную)'],['yearOld','Год выпуска: старые сначала'],['yearNew','Год выпуска: новые сначала'],['purchaseNew','Дата покупки: новые сначала'],['purchaseOld','Дата покупки: старые сначала'],['serviceNew','Последний сервис: недавние'],['serviceOld','Последний сервис: давние'],['new','Дата добавления: новые сначала'],['addedOld','Дата добавления: старые сначала'],['name','По названию'],['price','По цене'],['wear','По ношению']];
 const validSort=x=>sortOptions.some(o=>o[0]===x);
 const eraNames={vintage:'Винтажные часы',modern:'Современные часы'};
-const defaultView=()=>({groupByEra:false,firstEra:'vintage',showSummary:true,vintageThrough:2000});
+const defaultView=()=>({groupByEra:false,firstEra:'vintage',showSummary:true,showArchive:true,showPrices:true,vintageThrough:2000});
 function normalizeView(v){
   const d=defaultView(), y=Number(v?.vintageThrough);
-  return {groupByEra:v?.groupByEra===true,firstEra:v?.firstEra==='modern'?'modern':'vintage',showSummary:v?.showSummary!==false,vintageThrough:Number.isInteger(y)&&y>=1000&&y<=9999?y:d.vintageThrough};
+  return {groupByEra:v?.groupByEra===true,firstEra:v?.firstEra==='modern'?'modern':'vintage',showSummary:v?.showSummary!==false,showArchive:v?.showArchive!==false,showPrices:v?.showPrices!==false,vintageThrough:Number.isInteger(y)&&y>=1000&&y<=9999?y:d.vintageThrough};
 }
 function productionRange(value){
   const m=String(value??'').trim().match(/^(\d{4})(?:\s*[-–—−]\s*(\d{4}))?$/);
@@ -277,7 +291,7 @@ function watchEra(w){
   const r=productionRange(w.year);
   return r&&r.to<=state.viewPrefs.vintageThrough?'vintage':'modern';
 }
-function groupEnabled(kind){return listKinds.includes(kind)&&state.viewPrefs.groupByEra;}
+function groupEnabled(kind){return kind!=='parts'&&listKinds.includes(kind)&&state.viewPrefs.groupByEra;}
 function sameEra(a,b,kind=tab){return !groupEnabled(kind)||watchEra(a)===watchEra(b);}
 const initial = () => ({version:2,watches:[],wear:[],accuracy:[],service:[],sortPrefs:{},customOrders:{},viewPrefs:defaultView()});
 let state = initial(), db = null, persistMode='memory', tab='collection', detailId=null, search='', sort='new', filter='all', month = new Date(new Date().getFullYear(), new Date().getMonth(), 1), selectedDay=today(), serviceView='all';
@@ -291,7 +305,7 @@ function normalizeWatch(w){
   const out = {...w};
   out.year = yearLabel(out.year);
   out.era = ['auto','vintage','modern'].includes(out.era)?out.era:'auto';
-  out.kind = ['collection','wish','archive'].includes(out.kind) ? out.kind : 'collection';
+  out.kind = listKinds.includes(out.kind) ? out.kind : 'collection';
   out.status = ({warn:'service',bad:'repair'}[out.status]) || (statuses.includes(out.status) ? out.status : 'good');
   out.priority = priorities.includes(out.priority) ? out.priority : 'Средний';
   out.photos = Array.isArray(out.photos) ? out.photos.filter(Boolean) : (out.photo ? [out.photo] : []);
@@ -364,6 +378,7 @@ const watchBy = id => state.watches.find(w => w.id === id);
 const active = () => state.watches.filter(w => w.kind === 'collection');
 const wish = () => state.watches.filter(w => w.kind === 'wish');
 const archived = () => state.watches.filter(w => w.kind === 'archive');
+const parts = () => state.watches.filter(w => w.kind === 'parts');
 const logs = (kind,id) => state[kind].filter(x => x.watchId === id).sort((a,b) => b.date.localeCompare(a.date));
 function serviceTotal(w){ return logs('service', w.id).reduce((sum, x) => sum + num(x.cost), 0); }
 function expenseTotal(w){return (w.expenses||[]).reduce((sum,x)=>sum+Math.round(num(x.cost)*100),0)/100;}
@@ -375,9 +390,12 @@ function overdue(w){ const due = dueDate(w); return !!due && due <= today(); }
 function coverUrl(w){ w = normalizeWatch(w); const list = w[w.coverType] || []; return list[w.coverIndex] || w.photos[0] || w.movementPhotos[0] || ''; }
 function photoCount(w){ return (w.photos?.length || 0) + (w.movementPhotos?.length || 0); }
 function imageHtml(src, alt=''){ return src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">` : `<div class="placeholder">Изображение не добавлено</div>`; }
-function navigate(next){ detailId=null; if(next !== tab){ search=''; filter='all'; } tab = next; render(); window.scrollTo(0,0); }
+function navigate(next){ if(next==='archive'&&!state.viewPrefs.showArchive)next='collection'; detailId=null; if(next !== tab){ search=''; filter='all'; } tab = next; render(); window.scrollTo(0,0); }
 function openDetail(id){ const w = watchBy(id); if(!w) return; detailId=id; render(); window.scrollTo(0,0); }
-function sectionTabs(current){ return `<div class="tabs"><button class="tab ${current==='collection'?'active':''}" data-tab="collection">Коллекция</button><button class="tab ${current==='wish'?'active':''}" data-tab="wish">Вишлист</button><button class="tab ${current==='archive'?'active':''}" data-tab="archive">Бывшие часы</button></div>`; }
+function sectionTabs(current){
+  const kinds=listKinds.filter(k=>k!=='archive'||state.viewPrefs.showArchive);
+  return `<div class="tabs" style="--tab-count:${kinds.length}">${kinds.map(k=>`<button class="tab ${current===k?'active':''}" data-tab="${k}">${listNames[k]}</button>`).join('')}</div>`;
+}
 function renderNav(){
   const items = [
     ['collection','Коллекция',icons.collection],
@@ -386,15 +404,17 @@ function renderNav(){
     ['service','Обслуживание',icons.service],
     ['settings','Настройки',icons.settings]
   ];
-  $('#nav').innerHTML = items.map(([key,label,icon]) => `<button class="${tab===key?'active':''}" data-nav="${key}"><span>${icon}</span><span>${label}</span></button>`).join('');
+  $('#nav').innerHTML = items.map(([key,label,icon]) => `<button class="${(tab===key||(key==='collection'&&listKinds.includes(tab)))?'active':''}" data-nav="${key}"><span>${icon}</span><span>${label}</span></button>`).join('');
 }
 function render(){
+  if(tab==='archive'&&!state.viewPrefs.showArchive&&!detailId){tab='collection';search='';filter='all';}
   sort=state.sortPrefs?.[tab]||'new';
   renderNav();
   if(detailId && watchBy(detailId)) $('#main').innerHTML = detailView(watchBy(detailId));
   else if(tab === 'collection') $('#main').innerHTML = collectionView();
   else if(tab === 'wish') $('#main').innerHTML = listView('wish');
   else if(tab === 'archive') $('#main').innerHTML = listView('archive');
+  else if(tab === 'parts') $('#main').innerHTML = listView('parts');
   else if(tab === 'calendar') $('#main').innerHTML = calendarView();
   else if(tab === 'stats') $('#main').innerHTML = statsView();
   else if(tab === 'service') $('#main').innerHTML = serviceViewPage();
@@ -420,6 +440,7 @@ function collectionView(){
   return `${state.viewPrefs.showSummary?`<div class="summary collection-summary"><div class="smallcaps">Всего вложено${known.length<s.arr.length?' · известные расходы':''}</div><div class="money">${fmt(total)}</div><div class="muted">Часов в коллекции: ${s.arr.length}</div><div class="collection-finances"><div><span>Покупка</span><strong>${fmt(s.totalPaid)}</strong></div><div><span>Доп. вложения</span><strong>${fmt(s.arr.reduce((sum,w)=>sum+serviceTotal(w)+expenseTotal(w),0))}</strong></div></div><div class="summary-links"><button class="btn subtle" data-nav="stats">Статистика и оценка →</button><button class="btn subtle" data-nav="calendar" aria-label="Календарь">▦</button></div><div class="grid4"><div class="stat"><div class="stat-label">Последняя покупка</div><div class="stat-value">${s.newest?esc(titleOf(s.newest)):'—'}</div></div><div class="stat"><div class="stat-label">Самые старые часы</div><div class="stat-value">${s.oldest?esc(titleOf(s.oldest)):'—'}</div></div></div></div>`:''}${sectionTabs('collection')}${listTools('collection')}<div class="cards">${cards('collection')}</div>`;
 }
 function listView(kind){
+  if(kind==='parts')return `${sectionTabs(kind)}${listTools(kind)}<div class="cards">${cards(kind)}</div>`;
   const arr = kind === 'wish' ? wish() : archived();
   const high = arr.filter(w => (w.priority||'') === 'Высокий').length;
   const mid = arr.filter(w => (w.priority||'') === 'Средний').length;
@@ -430,7 +451,7 @@ function listView(kind){
   return `${summaryBlock(kind==='wish'?'Вишлист':'Архив коллекции', kind==='wish'?String(arr.length):String(arr.length), kind==='wish'?'Отслеживаемые желаемые часы':'Бывшие часы', stats, kind==='wish'?'Карточки из вишлиста можно перенести в коллекцию одной кнопкой.':'Сведения о покупке, сервисе и периоде владения сохранены.')}${sectionTabs(kind)}${listTools(kind)}<div class="cards">${cards(kind)}</div>`;
 }
 function listTools(kind){
-  return `<div class="row between" style="margin:14px 0 10px"><div><h3 class="section-title" style="font-size:42px;margin:0">${kind==='collection'?'Коллекция':kind==='wish'?'Желаемые часы':'Бывшие часы'} (${kind==='collection'?active().length:kind==='wish'?wish().length:archived().length})</h3></div><div class="row list-actions"><button class="btn subtle" data-viewsettings aria-label="Настройки отображения">Вид</button><button class="btn" data-add="${kind==='archive'?'collection':kind}">+ Добавить</button></div></div><div class="toolbar list-toolbar"><div class="searchbox field-grow"><input id="search" placeholder="Поиск по марке, модели, референсу…" value="${esc(search)}"><select id="sort" aria-label="Порядок карточек">${sortOptions.map(([key,label])=>`<option value="${key}" ${sort===key?'selected':''}>${esc(label)}</option>`).join('')}</select></div>${kind==='collection'?`<select id="filter" style="min-width:260px"><option value="all">Все состояния</option>${statuses.map(x=>`<option value="${x}" ${filter===x?'selected':''}>${statusNames[x]}</option>`).join('')}</select>`:''}</div>${sort==='custom'?'<p class="order-help">Перетаскивай карточки за ручку «⠿ Переместить» или используй стрелки ↑ ↓. Порядок сохранится автоматически.</p>':''}`;
+  return `<div class="row between" style="margin:14px 0 10px"><div><h3 class="section-title" style="font-size:42px;margin:0">${kind==='wish'?'Желаемые часы':listNames[kind]} (${state.watches.filter(w=>w.kind===kind).length})</h3></div><div class="row list-actions"><button class="btn subtle" data-viewsettings aria-label="Настройки отображения">Вид</button><button class="btn" data-add="${kind==='archive'?'collection':kind}">+ Добавить</button></div></div><div class="toolbar list-toolbar"><div class="searchbox field-grow"><input id="search" placeholder="${kind==='parts'?'Поиск по названию, описанию…':'Поиск по марке, модели, референсу…'}" value="${esc(search)}"><select id="sort" aria-label="Порядок карточек">${sortOptions.map(([key,label])=>`<option value="${key}" ${sort===key?'selected':''}>${esc(label)}</option>`).join('')}</select></div>${kind==='collection'?`<select id="filter" style="min-width:260px"><option value="all">Все состояния</option>${statuses.map(x=>`<option value="${x}" ${filter===x?'selected':''}>${statusNames[x]}</option>`).join('')}</select>`:''}</div>${sort==='custom'?'<p class="order-help">Перетаскивай карточки за ручку «⠿ Переместить» или используй стрелки ↑ ↓. Порядок сохранится автоматически.</p>':''}`;
 }
 function compareKnown(a,b,descending=false){
   const missing=x=>x===null||x===undefined||x===''||(typeof x==='number'&&!Number.isFinite(x));
@@ -484,8 +505,9 @@ function cardRibbon(w){
 }
 function cards(kind){
   const arr=filteredCards(kind);
-  if(!arr.length)return `<div class="empty-box">${kind==='wish'?'Добавьте желаемые часы.':kind==='archive'?'Бывших часов пока нет.':'Коллекция пока пуста.'}</div>`;
-  const rows=items=>items.map((w,index)=>`<article class="card" data-card-id="${esc(w.id)}"><button class="card-media" data-detail="${esc(w.id)}" aria-label="Открыть ${esc(titleOf(w))}">${cardRibbon(w)}${imageHtml(coverUrl(w),titleOf(w))}${photoCount(w)?`<span class="count-badge">${photoCount(w)} фото</span>`:''}</button><div class="card-body"><div class="card-maker">${esc(w.brand||'Без марки')}</div><div class="card-model">${esc(w.model||w.ref||'Без модели')}</div>${w.year?`<div class="card-year">${esc(yearLabel(w.year))}</div>`:''}${kind==='wish'?`<div class="line"><span>Целевая цена</span><strong>${w.target!=null?fmt(w.target):'—'}</strong></div><button class="btn" data-acquire="${esc(w.id)}">В коллекцию</button>`:`<div class="line"><span>Покупка</span><strong>${w.paid!=null?fmt(w.paid):'—'}</strong></div><div class="line total"><span>Всего вложено</span><strong>${totalLabel(w)}</strong></div>${kind==='archive'?`<button class="btn subtle" data-restore="${esc(w.id)}">Вернуть</button>`:''}`}${state.sortPrefs[kind]==='custom'?manualTools(w,index,items.length):''}</div></article>`).join('');
+  if(!arr.length)return `<div class="empty-box">${kind==='wish'?'Добавьте желаемые часы.':kind==='archive'?'Бывших часов пока нет.':kind==='parts'?'Добавьте запчасть или часы на запчасти.':'Коллекция пока пуста.'}</div>`;
+  const prices=state.viewPrefs.showPrices;
+  const rows=items=>items.map((w,index)=>`<article class="card ${prices?'':'no-prices'}" data-card-id="${esc(w.id)}"><button class="card-media" data-detail="${esc(w.id)}" aria-label="Открыть ${esc(titleOf(w))}">${cardRibbon(w)}${imageHtml(coverUrl(w),titleOf(w))}${photoCount(w)?`<span class="count-badge">${photoCount(w)} фото</span>`:''}</button><div class="card-body">${kind==='parts'? `<div class="card-maker">${esc(w.brand||'Запчасти')}</div><div class="card-model">${esc(w.model||w.ref||'Без названия')}</div>`:`<div class="card-maker">${esc(w.brand||'Без марки')}</div><div class="card-model">${esc(w.model||w.ref||'Без модели')}</div>`}${w.year?`<div class="card-year">${esc(yearLabel(w.year))}</div>`:''}${kind==='wish'?`${prices?`<div class="line"><span>Целевая цена</span><strong>${w.target!=null?fmt(w.target):'—'}</strong></div>`:''}<button class="btn" data-acquire="${esc(w.id)}">В коллекцию</button>`:`${prices?`<div class="line"><span>Покупка</span><strong>${w.paid!=null?fmt(w.paid):'—'}</strong></div><div class="line total"><span>Всего вложено</span><strong>${totalLabel(w)}</strong></div>`:''}${kind==='archive'?`<button class="btn subtle" data-restore="${esc(w.id)}">Вернуть</button>`:''}`}${kind==='parts'&&w.notes?`<div class="parts-notes">${esc(w.notes)}</div>`:''}${state.sortPrefs[kind]==='custom'?manualTools(w,index,items.length):''}</div></article>`).join('');
   if(!groupEnabled(kind))return rows(arr);
   const first=state.viewPrefs.firstEra, second=first==='vintage'?'modern':'vintage';
   return [first,second].map(era=>{const items=arr.filter(w=>watchEra(w)===era);return `<section class="era-section" data-era-group="${era}"><h3 class="era-heading">${eraNames[era]} <span>${items.length}</span></h3><div class="cards era-cards">${items.length?rows(items):'<div class="empty-box">Нет часов в этой группе.</div>'}</div></section>`;}).join('');
@@ -496,7 +518,7 @@ function detailView(w){
   const spec=(title,defs)=>`<details class="panel"><summary>${title}</summary>${defs.filter(([k])=>w[k]!==''&&w[k]!=null).map(([k,l])=>`<div class="kv"><span>${esc(l.replace(/, ₽$/,''))}</span><span>${esc(k==='era'?eraNames[watchEra(w)]:w[k])}</span></div>`).join('')||'<p class="muted">Не заполнено.</p>'}</details>`;
   const expensesPanel=`<section class="panel green"><div class="row between"><h3 class="panel-title">Дополнительные расходы</h3><span class="muted">${(w.expenses||[]).length} зап.</span></div><p class="muted">Ремешки, браслеты, аксессуары и другие расходы. Обслуживание учитывается отдельно, не дублируйте его здесь.</p>${(w.expenses||[]).length?`<div class="service-list">${w.expenses.map(x=>`<div class="service-row"><div style="min-width:0;overflow-wrap:anywhere"><strong>${esc(x.name)}</strong></div><div><strong>${fmt(x.cost)}</strong><div class="row"><button class="btn subtle" data-expenseedit="${esc(x.id)}">Изм.</button><button class="btn subtle" data-expensedelete="${esc(x.id)}" aria-label="Удалить расход">×</button></div></div></div>`).join('')}</div>`:'<p class="muted">Расходов пока нет.</p>'}<div class="kv"><span>Дополнительные расходы</span><strong>${fmt(expenseTotal(w))}</strong></div><button class="btn full" style="margin-top:10px" data-expenseadd="${esc(w.id)}">+ Добавить расход</button></section>`;
   const servicePanel=`<section class="panel green"><div class="row between"><h3 class="panel-title">История обслуживания</h3><span class="muted">${serviceLogs.length} зап.</span></div>${overdue(w)?`<div class="alert">Пора обслужить · срок ${dateText(due)}</div>`:`<div class="muted">${due?'Следующее обслуживание: '+dateText(due):'Дата следующего обслуживания не задана'}</div>`}<div class="service-summary">Последнее: ${dateText(lastServiceDate(w))} · Интервал: ${w.interval?esc(w.interval)+' лет':'—'}</div>${serviceLogs.length?`<div class="service-list">${serviceLogs.map(x=>`<div class="service-row"><div><strong>${dateText(x.date)}</strong><div class="muted">${esc(x.type)}</div>${x.notes?`<div class="muted">${esc(x.notes)}</div>`:''}</div><div><strong>${x.cost!=null?fmt(x.cost):'Не указано'}</strong><div class="row"><button class="btn subtle" data-logedit="service:${esc(x.id)}">Изм.</button><button class="btn subtle" data-logdelete="service:${esc(x.id)}">×</button></div></div></div>`).join('')}</div>`:'<p class="muted">Пока нет записей обслуживания.</p>'}<div class="kv"><span>Всего за обслуживание</span><strong>${fmt(serviceTotal(w))}</strong></div><div class="kv"><span>Всего вложено</span><strong>${totalLabel(w)}</strong></div><button class="btn full" style="margin-top:10px" data-log="service">+ Добавить обслуживание</button></section>`;
-  return `<div class="detail-shell"><div class="detail-header"><button class="btn subtle" data-back>← Назад</button><div class="top-actions"><button class="btn subtle" data-edit="${esc(w.id)}">✎ Изменить</button>${isWish?`<button class="btn" data-acquire="${esc(w.id)}">В коллекцию</button>`:w.kind==='archive'?`<button class="btn subtle" data-restore="${esc(w.id)}">Вернуть</button>`:`<button class="btn subtle" data-archive="${esc(w.id)}">В архив</button>`}</div></div><section class="detail-hero"><div class="detail-cover">${imageHtml(coverUrl(w),titleOf(w))}</div><div><div class="detail-title">${esc(w.brand||'Без марки')}</div><div class="detail-sub">${esc(w.model||w.ref||'Часы')}</div><div class="price-pair" style="margin-top:9px">${isWish?`<span>Цель: <strong>${w.target!=null?fmt(w.target):'—'}</strong></span>`:`<span>Покупка: <strong>${w.paid!=null?fmt(w.paid):'—'}</strong></span><span>Всего: <strong>${totalLabel(w)}</strong></span>`}</div>${!isWish?`<div class="pill" style="margin-top:7px">${esc(statusNames[w.status])}</div>`:''}</div></section>${!isWish?`${expensesPanel}${servicePanel}<section class="panel"><h3 class="panel-title">Календарь ношения</h3><button class="btn full" data-weartoday="${esc(w.id)}">${wear.some(x=>x.date===today())?'✓ Носил сегодня · отменить':'Носил сегодня'}</button><div class="row between" style="margin-top:10px"><span class="muted">Дней: ${wear.length}</span><button class="btn subtle" data-calendarwatch="${esc(w.id)}">Календарь</button></div></section><section class="panel"><div class="row between"><h3 class="panel-title">Точность хода</h3><button class="btn subtle" data-log="accuracy">+ Замер</button></div>${accuracy.length?accuracy.map(x=>`<div class="kv"><span>${dateText(x.date)}</span><span>${x.rate>0?'+':''}${x.rate} с/сут <button class="btn subtle" data-logedit="accuracy:${esc(x.id)}">Изм.</button> <button class="btn subtle" data-logdelete="accuracy:${esc(x.id)}">×</button></span></div>`).join(''):'<p class="muted">Замеров пока нет.</p>'}</section>`:''}${gallery('photos','Фото часов')}${gallery('movementPhotos','Фото механизма')}${spec('Паспорт часов',fieldsCommon)}${spec('Механизм',[...fieldsMovement,['movementType','Тип механизма']])}${!isWish?spec('Покупка и оценка',[['purchaseDate','Дата покупки'],['value','Текущая оценка, ₽']]):''}<details class="panel"><summary>Дополнительное описание</summary><p style="white-space:pre-wrap">${esc(w.notes||'Не заполнено.')}</p></details><button class="btn subtle full" data-delete="${esc(w.id)}">Удалить карточку</button></div>`;
+  return `<div class="detail-shell"><div class="detail-header"><button class="btn subtle" data-back>← Назад</button><div class="top-actions"><button class="btn subtle" data-edit="${esc(w.id)}">✎ Изменить</button>${isWish?`<button class="btn" data-acquire="${esc(w.id)}">В коллекцию</button>`:w.kind==='archive'||w.kind==='parts'?`<button class="btn subtle" data-restore="${esc(w.id)}">${w.kind==='parts'?'В коллекцию':'Вернуть'}</button>`:`<button class="btn subtle" data-archive="${esc(w.id)}">В архив</button>`}${!isWish&&w.kind!=='parts'?`<button class="btn subtle" data-toparts="${esc(w.id)}">В запчасти</button>`:''}</div></div><section class="detail-hero"><div class="detail-cover">${imageHtml(coverUrl(w),titleOf(w))}</div><div><div class="detail-title">${esc(w.brand||(w.kind==='parts'?'Запчасти':'Без марки'))}</div><div class="detail-sub">${esc(w.model||w.ref||(w.kind==='parts'?'Без названия':'Часы'))}</div><div class="price-pair" style="margin-top:9px">${isWish?`<span>Цель: <strong>${w.target!=null?fmt(w.target):'—'}</strong></span>`:`<span>Покупка: <strong>${w.paid!=null?fmt(w.paid):'—'}</strong></span><span>Всего: <strong>${totalLabel(w)}</strong></span>`}</div>${!isWish?`<div class="pill" style="margin-top:7px">${esc(statusNames[w.status])}</div>`:''}</div></section>${!isWish?`${expensesPanel}${servicePanel}<section class="panel"><h3 class="panel-title">Календарь ношения</h3><button class="btn full" data-weartoday="${esc(w.id)}">${wear.some(x=>x.date===today())?'✓ Носил сегодня · отменить':'Носил сегодня'}</button><div class="row between" style="margin-top:10px"><span class="muted">Дней: ${wear.length}</span><button class="btn subtle" data-calendarwatch="${esc(w.id)}">Календарь</button></div></section><section class="panel"><div class="row between"><h3 class="panel-title">Точность хода</h3><button class="btn subtle" data-log="accuracy">+ Замер</button></div>${accuracy.length?accuracy.map(x=>`<div class="kv"><span>${dateText(x.date)}</span><span>${x.rate>0?'+':''}${x.rate} с/сут <button class="btn subtle" data-logedit="accuracy:${esc(x.id)}">Изм.</button> <button class="btn subtle" data-logdelete="accuracy:${esc(x.id)}">×</button></span></div>`).join(''):'<p class="muted">Замеров пока нет.</p>'}</section>`:''}${gallery('photos',w.kind==='parts'?'Фото запчасти / часов':'Фото часов')}${gallery('movementPhotos','Фото механизма')}${spec(w.kind==='parts'?'Характеристики': 'Паспорт часов',fieldsCommon)}${spec('Механизм',[...fieldsMovement,['movementType','Тип механизма']])}${!isWish?spec('Покупка и оценка',[['purchaseDate','Дата покупки'],['value','Текущая оценка, ₽']]):''}<details class="panel"><summary>Дополнительное описание</summary><p style="white-space:pre-wrap">${esc(w.notes||'Не заполнено.')}</p></details><button class="btn subtle full" data-delete="${esc(w.id)}">Удалить карточку</button></div>`;
 }
 function calendarView(){
   const y = month.getFullYear(), m = month.getMonth();
@@ -521,7 +543,7 @@ function statsView(){
 function serviceViewPage(){
   const arr = [...active(), ...archived()].filter(w => w.kind !== 'wish');
   const list = arr.filter(w => serviceView==='all' || (serviceView==='due' ? overdue(w) : !overdue(w))).sort((a,b)=>String(dueDate(a)||'9999').localeCompare(String(dueDate(b)||'9999')));
-  return `<div class="summary"><div class="smallcaps">Техобслуживание</div><h2 class="page-title" style="font-size:48px">Сервис</h2><div class="grid4"><div class="stat"><div class="stat-label">Всего часов</div><div class="stat-value">${arr.length}</div></div><div class="stat"><div class="stat-label">Пора обслужить</div><div class="stat-value">${arr.filter(overdue).length}</div></div><div class="stat"><div class="stat-label">Нормальный интервал</div><div class="stat-value">${arr.filter(w=>!overdue(w)).length}</div></div><div class="stat"><div class="stat-label">Расходы на сервис</div><div class="stat-value">${fmt(arr.reduce((s,w)=>s+serviceTotal(w),0))}</div></div></div></div><div class="toolbar"><select id="serviceView"><option value="all" ${serviceView==='all'?'selected':''}>Все</option><option value="due" ${serviceView==='due'?'selected':''}>Требуют обслуживания</option><option value="ok" ${serviceView==='ok'?'selected':''}>Ещё не пора</option></select></div><div class="cards service-cards">${list.length ? list.map(w=>`<div class="card"><button class="card-media" data-detail="${esc(w.id)}">${overdue(w)?'<div class="ribbon">Пора обслужить</div>':''}${coverUrl(w)?imageHtml(coverUrl(w),titleOf(w)):'<div class="placeholder">Нет фото</div>'}</button><div class="card-body"><div class="card-maker">${esc(w.brand || 'Без марки')}</div><div class="card-model">${esc(w.model || w.ref || 'Без модели')}</div><div class="card-lines"><div class="line"><span>Последний сервис</span><span>${dateText(lastServiceDate(w))}</span></div><div class="line"><span>Интервал</span><span>${w.interval?`${esc(String(w.interval))} лет`:'—'}</span></div><div class="line"><span>Следующее обслуживание</span><span>${dueDate(w)?dateText(dueDate(w)):'—'}</span></div><div class="line"><span>Сервис всего</span><span>${fmt(serviceTotal(w))}</span></div></div></div><div class="thumbcol"><button class="btn subtle" data-detail="${esc(w.id)}">Открыть</button><button class="btn" data-logwatch="${esc(w.id)}">+ Обслуживание</button></div></div>`).join('') : '<div class="empty-box">Нет часов по этому фильтру.</div>'}</div>`;
+  return `<div class="summary"><div class="smallcaps">Техобслуживание</div><h2 class="page-title" style="font-size:48px">Сервис</h2><div class="grid4"><div class="stat"><div class="stat-label">Всего часов</div><div class="stat-value">${arr.length}</div></div><div class="stat"><div class="stat-label">Пора обслужить</div><div class="stat-value">${arr.filter(overdue).length}</div></div><div class="stat"><div class="stat-label">Нормальный интервал</div><div class="stat-value">${arr.filter(w=>!overdue(w)).length}</div></div><div class="stat"><div class="stat-label">Расходы на сервис</div><div class="stat-value">${fmt(arr.reduce((s,w)=>s+serviceTotal(w),0))}</div></div></div></div><div class="toolbar"><select id="serviceView"><option value="all" ${serviceView==='all'?'selected':''}>Все</option><option value="due" ${serviceView==='due'?'selected':''}>Требуют обслуживания</option><option value="ok" ${serviceView==='ok'?'selected':''}>Ещё не пора</option></select></div><div class="cards service-cards">${list.length ? list.map(w=>`<div class="card"><button class="card-media" data-detail="${esc(w.id)}">${overdue(w)?'<div class="ribbon">Пора обслужить</div>':''}${coverUrl(w)?imageHtml(coverUrl(w),titleOf(w)):'<div class="placeholder">Нет фото</div>'}</button><div class="card-body"><div class="card-maker">${esc(w.brand || 'Без марки')}</div><div class="card-model">${esc(w.model || w.ref || 'Без модели')}</div><div class="card-lines"><div class="line"><span>Последний сервис</span><span>${dateText(lastServiceDate(w))}</span></div><div class="line"><span>Интервал</span><span>${w.interval?`${esc(String(w.interval))} лет`:'—'}</span></div><div class="line"><span>Следующее обслуживание</span><span>${dueDate(w)?dateText(dueDate(w)):'—'}</span></div>${state.viewPrefs.showPrices?`<div class="line"><span>Сервис всего</span><span>${fmt(serviceTotal(w))}</span></div>`:''}</div></div><div class="thumbcol"><button class="btn subtle" data-detail="${esc(w.id)}">Открыть</button><button class="btn" data-logwatch="${esc(w.id)}">+ Обслуживание</button></div></div>`).join('') : '<div class="empty-box">Нет часов по этому фильтру.</div>'}</div>`;
 }
 function fieldHtml(def,w){
   const [key,label,type='text'] = def;
@@ -550,10 +572,10 @@ function renderEditGallery(key, label){
   const watchId = pendingGallery.id || '';
   return `<div class="uploadzone"><label>${esc(label)}</label><div class="photo-pickers"><label class="picker-button">Выбрать фотографии<input type="file" accept="image/*" multiple data-gallery="${key}" aria-label="Выбрать фотографии — ${esc(label)}"></label><label class="picker-button">Галерея / Мои файлы<input type="file" multiple data-gallery="${key}" data-picker="files" aria-label="Галерея / Мои файлы — ${esc(label)}"></label></div><div class="muted" style="margin-top:6px;font-size:12px">Второй вариант открывает общий выбор файлов. Выбери изображения в папках DCIM, Pictures или Download.</div><div class="muted" style="margin-top:8px">Можно добавлять несколько фото. Обложка карточки выбирается кнопкой «Обложка».</div>${list.length ? `<div class="edit-gallery">${list.map((src, idx)=>`<div class="edit-thumb ${(pendingGallery.coverType===key && pendingGallery.coverIndex===idx)?'active':''}">${imageHtml(src,label)}<div class="controls"><button type="button" class="btn subtle" data-setcover="${key}:${idx}">${(pendingGallery.coverType===key && pendingGallery.coverIndex===idx)?'Обложка':'Сделать обложкой'}</button><button type="button" class="btn subtle" data-removeimage="${key}:${idx}">Удалить</button></div></div>`).join('')}</div>` : '<div class="empty-box" style="margin-top:10px">Фото пока нет</div>'}</div>`;
 }
-function refreshGalleries(){if(!pendingGallery)return;for(const [key,label] of [['photos','Фото часов'],['movementPhotos','Фото механизма']]){const input=$(`[data-gallery="${key}"]`);if(input)input.closest('.uploadzone').outerHTML=renderEditGallery(key,label);}}
+function refreshGalleries(){if(!pendingGallery)return;for(const [key,defaultLabel] of [['photos','Фото часов'],['movementPhotos','Фото механизма']]){const input=$(`[data-gallery="${key}"]`);if(input){const zone=input.closest('.uploadzone');const label=zone.querySelector('label')?.textContent||defaultLabel;zone.outerHTML=renderEditGallery(key,label);}}}
 function editor(kind, id=null, acquire=false){
   const original = id ? watchBy(id) : null;
-  const base = original ? normalizeWatch({...original}) : normalizeWatch({kind,status:'good',priority:'Средний',photos:[],movementPhotos:[],purchaseDate:'',lastService:'',interval:5});
+  const base = original ? normalizeWatch({...original}) : normalizeWatch({kind,status:kind==='parts'?'repair':'good',priority:'Средний',photos:[],movementPhotos:[],purchaseDate:'',lastService:'',interval:kind==='parts'?null:5});
   if(acquire){
     base.kind = 'collection';
     base.purchaseDate = base.purchaseDate || today();
@@ -563,8 +585,10 @@ function editor(kind, id=null, acquire=false){
   pendingGallery = {id:base.id||'', photos:[...(base.photos||[])], movementPhotos:[...(base.movementPhotos||[])], coverType:base.coverType || 'photos', coverIndex:Number(base.coverIndex)||0};
   editing = true; photoJobs = 0;
   const isWish = (acquire ? false : kind === 'wish');
-  const body = `<form id="watchForm"><div class="fields"><div class="field wide">${renderEditGallery('photos','Фото часов')}</div><div class="field wide">${renderEditGallery('movementPhotos','Фото механизма')}</div>${fieldsCommon.map(def=>fieldHtml(def,base)).join('')}</div><h3 class="panel-title" style="font-size:30px;margin:14px 0 10px">Механизм</h3><div class="fields">${fieldsMovement.filter(def=>def[0]!=='movementType').map(def=>fieldHtml(def,base)).join('')}${movementTypeSelect(base.movementType || '')}</div><h3 class="panel-title" style="font-size:30px;margin:14px 0 10px">${isWish ? 'План покупки' : 'Покупка и состояние'}</h3><div class="fields">${isWish ? `${fieldHtml(fieldsWish[0],base)}${prioritySelect(base.priority||'Средний')}${fieldHtml(fieldsWish[1],base)}` : `${fieldsCollection.map(def=>fieldHtml(def,base)).join('')}${intervalSelect(base.interval)}${statusSelect(base.status||'good')}`}</div><div class="notice" style="margin-top:14px">Данные и фотографии сохраняются на устройстве и входят в резервную копию.</div></form>`;
-  showDialog(acquire ? 'Добавить из вишлиста в коллекцию' : (original ? 'Редактировать часы' : isWish ? 'Новые желаемые часы' : 'Новые часы'), body, `<button class="btn subtle" data-close>Отмена</button><button class="btn" type="submit" form="watchForm" id="saveWatch">Сохранить</button>`);
+  const isParts = kind==='parts';
+  const commonFields=isParts?[['model','Название / деталь'],['brand','Марка (необязательно)'],['notes','Краткое описание','textarea'],...fieldsCommon.filter(def=>!['model','brand'].includes(def[0]))]:fieldsCommon;
+  const body = `<form id="watchForm"><div class="fields"><div class="field wide">${renderEditGallery('photos',isParts?'Фото запчасти / часов':'Фото часов')}</div><div class="field wide">${renderEditGallery('movementPhotos','Фото механизма')}</div>${commonFields.map(def=>fieldHtml(def,base)).join('')}</div><h3 class="panel-title" style="font-size:30px;margin:14px 0 10px">Механизм</h3><div class="fields">${fieldsMovement.filter(def=>def[0]!=='movementType').map(def=>fieldHtml(def,base)).join('')}${movementTypeSelect(base.movementType || '')}</div><h3 class="panel-title" style="font-size:30px;margin:14px 0 10px">${isWish ? 'План покупки' : 'Покупка и состояние'}</h3><div class="fields">${isWish ? `${fieldHtml(fieldsWish[0],base)}${prioritySelect(base.priority||'Средний')}${fieldHtml(fieldsWish[1],base)}` : `${fieldsCollection.filter(def=>!isParts||def[0]!=='notes').map(def=>fieldHtml(def,base)).join('')}${intervalSelect(base.interval)}${statusSelect(base.status||'good')}`}</div><div class="notice" style="margin-top:14px">Данные и фотографии сохраняются на устройстве и входят в резервную копию.</div></form>`;
+  showDialog(acquire ? 'Добавить из вишлиста в коллекцию' : (isParts?(original?'Редактировать запчасть / часы':'Новая запчасть / часы'):original ? 'Редактировать часы' : isWish ? 'Новые желаемые часы' : 'Новые часы'), body, `<button class="btn subtle" data-close>Отмена</button><button class="btn" type="submit" form="watchForm" id="saveWatch">Сохранить</button>`);
   $('#watchForm').addEventListener('submit', async (e)=>{
     e.preventDefault();
     if(photoJobs) return;
@@ -580,7 +604,7 @@ function editor(kind, id=null, acquire=false){
     updated.year=yearLabel(entered);
     updated.photo = updated.photos[0] || '';
     updated.movementPhoto = updated.movementPhotos[0] || '';
-    if(!updated.brand){ toast('Укажи марку часов'); return; }
+    if((isParts||(original&&!original.brand))?![updated.model,updated.brand,updated.ref].some(x=>String(x||'').trim()):!updated.brand){toast(isParts?'Укажи название запчасти или марку':'Укажи марку часов');return;}
     if(original) state.watches = state.watches.map(w => w.id === original.id ? updated : w);
     else state.watches.push(updated);
     editing = false; $('#dlg').close();
@@ -614,7 +638,7 @@ function logEditor(kind, id=null, forcedDate=null, forcedWatchId=null){
   const date = old?.date || forcedDate || today();
   const watchId = old?.watchId || forcedWatchId || detailId || '';
   const title = {wear:'Отметка ношения', accuracy:'Замер точности', service:'Обслуживание'}[kind];
-  const sourceWatches = [...active(), ...archived()];
+  const sourceWatches = [...active(), ...archived(), ...parts().filter(w=>w.id===watchId)];
   if(!sourceWatches.length){ toast('Сначала добавь часы в коллекцию'); return; }
   const body = `<form id="logForm"><div class="fields"><div class="field"><label for="log-watch">Часы</label><select id="log-watch" name="watchId" required><option value="">Выбери часы</option>${sourceWatches.map(w=>`<option value="${esc(w.id)}" ${watchId===w.id?'selected':''}>${esc(titleOf(w))}</option>`).join('')}</select></div><div class="field"><label for="log-date">Дата</label><input id="log-date" type="date" name="date" value="${esc(date)}" max="${today()}" required></div>${kind==='accuracy'?`<div class="field"><label for="log-rate">Отклонение, с/сут</label><input id="log-rate" type="number" step="any" name="rate" value="${old?.rate??''}" required></div>`:''}${kind==='service'?`<div class="field"><label for="log-type">Тип работы</label><select id="log-type" name="type">${['Обслуживание','Ремонт','Замена батарейки','Регулировка хода','Проверка герметичности','Другое'].map(x=>`<option ${old?.type===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label for="log-cost">Стоимость этого обслуживания, ₽</label><input id="log-cost" type="number" step="0.01" min="0" inputmode="decimal" name="cost" value="${old?.cost??''}" required placeholder="Например, 2500"></div><div class="field"><label for="log-status">Статус после работ</label><select id="log-status" name="newStatus"><option value="">Не менять</option>${statuses.map(st=>`<option value="${st}">${esc(statusNames[st])}</option>`).join('')}</select></div>`:''}<div class="field wide"><label for="log-notes">Примечание</label><textarea id="log-notes" name="notes">${esc(old?.notes||'')}</textarea></div></div></form>`;
   showDialog(title, body, `<button class="btn subtle" data-close>Отмена</button><button class="btn" type="submit" form="logForm">Сохранить</button>`);
@@ -653,7 +677,7 @@ function download(name, data, type){ const url = URL.createObjectURL(new Blob([d
 function backup(){ download('Cabinet-'+today()+'.json', JSON.stringify(normalizeState(state)), 'application/json'); toast('Резервная копия подготовлена'); }
 function csv(){
   const rows = [['Раздел','Марка','Модель','Референс','Год','Категория','Цена покупки','Оценка','Желаемая цена','Сервис всего','Дополнительные расходы','Всего вложено','Последний сервис','Статус','Описание']];
-  state.watches.forEach(w => rows.push([{collection:'Коллекция',wish:'Вишлист',archive:'Бывшие часы'}[w.kind],w.brand,w.model,w.ref,w.year,eraNames[watchEra(w)],w.paid,w.value,w.target,serviceTotal(w),expenseTotal(w),invested(w),lastServiceDate(w),statusNames[w.status]||'',(w.notes||'').replace(/\n/g,' ') ]));
+  state.watches.forEach(w => rows.push([listNames[w.kind],w.brand,w.model,w.ref,w.year,eraNames[watchEra(w)],w.paid,w.value,w.target,serviceTotal(w),expenseTotal(w),invested(w),lastServiceDate(w),statusNames[w.status]||'',(w.notes||'').replace(/\n/g,' ') ]));
   const cell = v => '"'+String(v??'').replace(/^[=+\-@\t\r]/, m => "'"+m).replace(/"/g,'""')+'"';
   download('Cabinet-'+today()+'.csv', '\ufeff'+rows.map(r => r.map(cell).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
 }
@@ -663,15 +687,16 @@ function validateBackup(obj){
 }
 function viewSettings(){
   const v=state.viewPrefs;
-  showDialog('Вид коллекции',`<form id="viewForm"><div class="view-options"><label class="view-switch"><span>Разделять на винтажные и современные</span><input type="checkbox" name="groupByEra" ${v.groupByEra?'checked':''}></label><div class="field"><label for="firstEra">Первой показывать группу</label><select id="firstEra" name="firstEra"><option value="vintage" ${v.firstEra==='vintage'?'selected':''}>Винтажные часы</option><option value="modern" ${v.firstEra==='modern'?'selected':''}>Современные часы</option></select></div><div class="field"><label for="vintageThrough">Авто: винтаж по год выпуска включительно</label><input type="number" id="vintageThrough" name="vintageThrough" min="1000" max="9999" step="1" required value="${v.vintageThrough}"><p class="muted" style="font-size:12px">Для диапазона учитывается последний год. Без года часы попадают в современные. Категорию можно изменить вручную в карточке.</p></div><label class="view-switch"><span>Показывать зелёный блок статистики в коллекции</span><input type="checkbox" name="showSummary" ${v.showSummary?'checked':''}></label></div></form>`,`<button class="btn subtle" data-close>Отмена</button><button class="btn" type="submit" form="viewForm">Сохранить</button>`);
+  showDialog('Вид коллекции',`<form id="viewForm"><div class="view-options"><label class="view-switch"><span>Разделять на винтажные и современные</span><input type="checkbox" name="groupByEra" ${v.groupByEra?'checked':''}></label><div class="field"><label for="firstEra">Первой показывать группу</label><select id="firstEra" name="firstEra"><option value="vintage" ${v.firstEra==='vintage'?'selected':''}>Винтажные часы</option><option value="modern" ${v.firstEra==='modern'?'selected':''}>Современные часы</option></select></div><div class="field"><label for="vintageThrough">Авто: винтаж по год выпуска включительно</label><input type="number" id="vintageThrough" name="vintageThrough" min="1000" max="9999" step="1" required value="${v.vintageThrough}"><p class="muted" style="font-size:12px">Для диапазона учитывается последний год. Без года часы попадают в современные. Категорию можно изменить вручную в карточке.</p></div><label class="view-switch"><span>Показывать зелёный блок статистики в коллекции</span><input type="checkbox" name="showSummary" ${v.showSummary?'checked':''}></label><label class="view-switch"><span>Показывать раздел «Бывшие часы»</span><input type="checkbox" name="showArchive" ${v.showArchive?'checked':''}></label><label class="view-switch"><span>Показывать цены на карточках</span><input type="checkbox" name="showPrices" ${v.showPrices?'checked':''}></label></div></form>`,`<button class="btn subtle" data-close>Отмена</button><button class="btn" type="submit" form="viewForm">Сохранить</button>`);
   $('#viewForm').addEventListener('submit',async e=>{
     e.preventDefault();const f=new FormData(e.target);
-    state.viewPrefs=normalizeView({groupByEra:f.has('groupByEra'),firstEra:f.get('firstEra'),vintageThrough:Number(f.get('vintageThrough')),showSummary:f.has('showSummary')});
+    state.viewPrefs=normalizeView({groupByEra:f.has('groupByEra'),firstEra:f.get('firstEra'),vintageThrough:Number(f.get('vintageThrough')),showSummary:f.has('showSummary'),showArchive:f.has('showArchive'),showPrices:f.has('showPrices')});
+    if(!state.viewPrefs.showArchive&&tab==='archive'){tab='collection';detailId=null;search='';filter='all';}
     $('#dlg').close();const saved=await save();render();toast(saved?'Настройки отображения сохранены':'Настройки не сохранены на устройстве');
   });
 }
 function settings(){
-  showDialog('Данные и настройки', `<div class="panel green"><h3 class="panel-title">Отображение</h3><button class="btn subtle full" data-viewsettings>Вид коллекции</button></div><div class="notice">Все карточки, фотографии часов и механизма, сервисная история, вишлист и архив хранятся на устройстве. Интернет после установки не нужен.</div><div class="panel green"><h3 class="panel-title">Резервные копии</h3><div class="inline-actions"><button class="btn" data-export>Выгрузить полную копию JSON</button><button class="btn subtle" data-csv>Экспорт CSV</button></div><div class="field" style="margin-top:14px"><label for="importFile">Восстановить из JSON</label><input id="importFile" type="file" accept=".json,application/json"></div></div><div class="panel green"><h3 class="panel-title">Установка</h3><p class="muted">Для PWA открой приложение по HTTPS и выбери «Установить приложение» в браузере. После первого запуска оно может работать офлайн. Если браузер не даёт полноценную установку, всё равно можно добавить ярлык на главный экран.</p><button class="btn subtle" data-persist>Запросить постоянное хранилище</button></div><div class="muted">CABINET · версия 2.5 · без аналитики и рекламы.</div>`);
+  showDialog('Данные и настройки', `<div class="panel green"><h3 class="panel-title">Отображение</h3><button class="btn subtle full" data-viewsettings>Вид коллекции</button></div><div class="notice">Все карточки, фотографии часов и механизма, сервисная история, вишлист, запчасти и архив хранятся на устройстве. Интернет после установки не нужен.</div><div class="panel green"><h3 class="panel-title">Резервные копии</h3><div class="inline-actions"><button class="btn" data-export>Выгрузить полную копию JSON</button><button class="btn subtle" data-csv>Экспорт CSV</button></div><div class="field" style="margin-top:14px"><label for="importFile">Восстановить из JSON</label><input id="importFile" type="file" accept=".json,application/json"></div></div><div class="panel green"><h3 class="panel-title">Установка</h3><p class="muted">Для PWA открой приложение по HTTPS и выбери «Установить приложение» в браузере. После первого запуска оно может работать офлайн. Если браузер не даёт полноценную установку, всё равно можно добавить ярлык на главный экран.</p><button class="btn subtle" data-persist>Запросить постоянное хранилище</button></div><div class="muted">CABINET · версия 2.6 · без аналитики и рекламы.</div>`);
 }
 $('#settingsBtn').addEventListener('click', settings);
 $('#dlg').addEventListener('close', ()=>{ editing = false; pendingGallery = null; photoJobs = 0; });
@@ -705,6 +730,15 @@ document.addEventListener('change', async e => {
     }catch(err){ toast(err.message || 'Не удалось прочитать файл'); t.value=''; }
   }
 });
+async function transferCard(id,kind){
+  const w=watchBy(id);if(!w||!listKinds.includes(kind))return;
+  w.kind=kind;
+  const saved=await save();
+  const hidden=kind==='archive'&&!state.viewPrefs.showArchive;
+  tab=hidden?'collection':kind;detailId=hidden?null:id;search='';filter='all';
+  render();window.scrollTo(0,0);
+  toast(saved?(hidden?'Перенесено. Чтобы открыть архив, включи «Бывшие часы» в настройках «Вид».':'Карточка перенесена: '+listNames[kind]):'Изменение сохранено только в текущем сеансе');
+}
 function parseToken(str){ const idx = str.indexOf(':'); return [str.slice(0,idx), str.slice(idx+1)]; }
 document.addEventListener('click', async e => {
   const b = e.target.closest('button');
@@ -720,8 +754,9 @@ document.addEventListener('click', async e => {
   else if(d.add){ editor(d.add); }
   else if(d.edit){ const w = watchBy(d.edit); if(w) editor(w.kind, w.id); }
   else if(d.acquire){const w=watchBy(d.acquire);if(w)editor('collection',w.id,true);}
-  else if(d.restore){ const w=watchBy(d.restore); if(!w) return; w.kind='collection'; const saved=await save(); tab='collection'; detailId=w.id; render(); toast(saved?'Часы возвращены в коллекцию':'Изменение сохранено только в текущем сеансе'); }
-  else if(d.archive){ const w=watchBy(d.archive); if(!w) return; w.kind='archive'; const saved=await save(); tab='archive'; detailId=w.id; render(); toast(saved?'Часы перенесены в бывшие часы':'Изменение сохранено только в текущем сеансе'); }
+  else if(d.restore){ await transferCard(d.restore,'collection'); }
+  else if(d.archive){ await transferCard(d.archive,'archive'); }
+  else if(d.toparts){ await transferCard(d.toparts,'parts'); }
   else if(d.delete){ const w=watchBy(d.delete); if(!w) return; if(!confirm(`Удалить «${titleOf(w)}» вместе со всей историей?`)) return; state.watches = state.watches.filter(x=>x.id!==w.id); for(const key of ['wear','accuracy','service']) state[key] = state[key].filter(x=>x.watchId!==w.id); detailId=null; const saved=await save(); render(); toast(saved?'Карточка удалена':'Удаление только в текущем сеансе'); }
   else if(d.setcover && editing && pendingGallery){const [key,index]=d.setcover.split(':');pendingGallery.coverType=key;pendingGallery.coverIndex=Number(index);refreshGalleries();}
   else if(d.cover){const [key,index,id]=d.cover.split(':');const w=watchBy(id);if(w){w.coverType=key;w.coverIndex=Number(index);const saved=await save();render();toast(saved?'Обложка обновлена':'Обложка не сохранена');}}
@@ -752,7 +787,7 @@ document.addEventListener('pointermove',e=>{if(!drag||drag.pointer!==e.pointerId
 document.addEventListener('pointerup',e=>{if(!drag||drag.pointer!==e.pointerId)return;const from=drag.id,to=drag.target?.dataset.cardId;dragCleanup();if(to)moveCard(from,to);});
 document.addEventListener('pointercancel',dragCleanup);
 window.addEventListener('blur',dragCleanup);
-init();
+init().finally(()=>setTimeout(()=>document.getElementById('startupSplash')?.remove(),450));
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(r=>r.update()).catch(()=>{});
 </script>
 </body>
